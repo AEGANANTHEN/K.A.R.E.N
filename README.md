@@ -2,7 +2,7 @@
 
 **KAREN** is a hybrid online/offline desktop AI assistant being built for **Windows 11** in **Python 3.11** over a **35-day** delivery roadmap.
 
-> **Current Status (Day 1):** Foundation, `.venv` setup, modular package skeleton, centralized configuration, and project documentation. Voice synthesis, wake-word detection, AI routing, and Windows automation modules are **not yet implemented**—settings such as `preferred_voice = female` and `wake_word = Hey KAREN` are configuration preferences only.
+> **Current Status (Day 2):** Environment foundation, centralized configuration (`karen.config`), SQLite persistent memory (`karen.memory`), and governance/audit logging (`karen.governance`) are implemented and tested. Voice synthesis, wake-word detection, AI routing, and Windows automation modules are **not yet implemented**—settings such as `preferred_voice = female` and `wake_word = Hey KAREN` remain configuration preferences only.
 
 ## Target Identity
 - **Name:** KAREN
@@ -31,14 +31,16 @@ KAREN/
 │   ├── ui/                      # Desktop UI boundary
 │   ├── voice/                   # Voice capture, wake-word, STT/TTS boundary
 │   ├── ai/                      # Local/cloud AI providers & model routing boundary
-│   ├── memory/                  # Persistent SQLite memory boundary
+│   ├── memory/                  # SQLite database manager & conversation persistence
 │   ├── automation/              # Windows 11 automation boundary
 │   ├── security/                # Cybersecurity analysis boundary
 │   ├── documents/               # Document intelligence boundary
 │   ├── productivity/            # Productivity workflows boundary
-│   └── governance/              # Permissions & audit logging boundary
+│   └── governance/              # Permission policy & audit logging foundation
 └── tests/
-    └── test_day1_environment.py # Day 1 environment & configuration tests
+    ├── test_day1_environment.py # Day 1 environment & configuration tests
+    ├── test_day2_memory.py      # Day 2 SQLite & conversation memory tests
+    └── test_day2_governance.py  # Day 2 governance & audit trail tests
 ```
 
 ## Quick Start (PowerShell)
@@ -51,7 +53,7 @@ KAREN/
    $env:PYTHONPATH = "src"
    python -m karen
    ```
-3. Run the Day 1 verification tests:
+3. Run the verification test suite:
    ```powershell
    python -m unittest discover -s tests -v
    ```
