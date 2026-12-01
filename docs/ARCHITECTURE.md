@@ -14,12 +14,13 @@
 | `karen.ui` | Windows 11 desktop UI, tray controls, manual mic trigger | Boundary created |
 | `karen.voice` | Audio capture, `"Hey KAREN"` wake-word detection, STT, female TTS | Boundary created *(not operational)* |
 | `karen.ai` | Ollama local adapter, cloud adapters, `auto`/`local`/`cloud` router | Boundary created |
-| `karen.memory` | SQLite `DatabaseManager` & `ConversationMemory` persistence | Implemented & tested (Day 2) |
+| `karen.memory` | SQLite `DatabaseManager`, schema migrations, `ConversationMemory`, `PreferenceStore` | Implemented & tested (Days 2-3) |
 | `karen.automation` | Windows 11 app/window/file automation handlers | Boundary created |
 | `karen.security` | Defensive cybersecurity analysis, log/IOC/posture inspection | Boundary created |
 | `karen.documents` | Local document parsing, indexing, and summarization | Boundary created |
 | `karen.productivity` | Tasks, reminders, notes, and daily briefing workflows | Boundary created |
 | `karen.governance` | `PermissionPolicy` & `AuditLogger` with secret redaction | Implemented & tested (Day 2) |
+| `karen.session` | `AssistantSession` central coordinator integrating all subsystems | Implemented & tested (Day 3) |
 
 ## Planned Data & Control Flow
 ```text
@@ -66,3 +67,24 @@
 - `AuditLogger` records timestamped, categorized events (`system`, `config`, `memory`, `ai`, `voice`, `ui`, `automation`, `security`, `documents`, `productivity`) with decisions (`allowed`, `denied`, `pending_confirmation`) in SQLite `audit_events` and the `karen.governance` logger.
 - `sanitize_audit_text()` scrubs API keys, passwords, Bearer tokens, and known secret prefixes to `[REDACTED]` and never logs raw message contents.
 - `PermissionPolicy.evaluate()` applies declarative Day 2 rules (fail-safe defaulting unknown or `automation.*` actions to `pending_confirmation`) and records the decision without executing any desktop actions.
+
+## Day 3 — Schema Versioning, User Preferences & Assistant Session Coordinator
+
+### Schema Migration Engine (`karen.memory.migrations`)
+- `schema_migrations` table records version and `applied_at` timestamp.
+- Pre-Day-3 (Day 2) databases are auto-detected (no `schema_migrations` table present) and stamped at version 1 on first migration run, then upgraded forward.
+- `migrate(db)` applies all pending versions in order inside individual transactions; a failed migration raises `MigrationError` and leaves the database at its previous version.
+- Currently defined: **V1** (Day 2 baseline stamp), **V2** (adds `user_preferences` table + index).
+
+### User Preferences (`karen.memory.preferences`)
+- `user_preferences` table: `key TEXT PRIMARY KEY`, `value TEXT NOT NULL`, `updated_at TEXT NOT NULL`.
+- `PreferenceStore` facade wraps `set_preference`, `get_preference`, `get_preference_record`, `delete_preference`, `get_all_preferences`, and `seed_defaults`.
+- Keys are validated (alphanumeric + `_`, `-`, `.`; max 64 chars); values are validated (max 1024 chars).
+- Day 3 defaults seeded: `assistant_name`, `personality`, `preferred_voice` *(stored preference only; TTS not operational)*, `activation_mode` *(stored preference only; wake-word not operational)*, `wake_word`, `ai_mode`.
+
+### AssistantSession Coordinator (`karen.session`)
+- `AssistantSession.create(config, db)` applies migrations, seeds defaults, records `session_start` audit event.
+- `process_message(user_input)` executes the 8-step workflow: input validation → create/retrieve conversation → save user message → load history → snapshot preferences → evaluate permissions → record audit events → return `ResponseContext`.
+- `ResponseContext` carries: `conversation_id`, `user_message_id`, `history`, `preferences` snapshot, `permission_decision`, `audit_event_ids`, `schema_version`, and `warnings`.
+- `ai_response` is a stub placeholder awaiting Day 4-5 AI router integration. No LLM calls, no desktop actions.
+- Raw message content is never written to the audit trail.

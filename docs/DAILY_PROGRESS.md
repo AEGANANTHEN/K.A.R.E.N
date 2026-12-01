@@ -56,3 +56,29 @@
 - Build core assistant service/session orchestration tying `KarenConfig`, `ConversationMemory`, and `PermissionPolicy` together cleanly.
 - Add schema versioning/migration tracking to `DatabaseManager` and prepare user-preference storage.
 - Prepare Ollama installation and connectivity check ahead of AI router development.
+
+## Day 3 — Schema Versioning, User Preferences & Assistant Session Coordinator
+
+### Completed Today
+- **Schema Migration Engine (`src/karen/memory/migrations.py`):** `schema_migrations` table, `migrate()`, `get_schema_version()`, `get_migration_history()`, `MigrationError`; V1 stamps Day 2 databases, V2 adds `user_preferences`.
+- **User Preferences (`src/karen/memory/preferences.py`):** `user_preferences` table, full CRUD (`set_preference`, `get_preference`, `get_preference_record`, `delete_preference`, `get_all_preferences`, `seed_defaults`), key/value validation, `PreferenceStore` facade; default preferences seeded on startup.
+- **Updated `src/karen/memory/__init__.py`:** Exports all new migration and preference symbols.
+- **AssistantSession Coordinator (`src/karen/session.py`):** `AssistantSession.create()` factory, 8-step `process_message()` workflow, `ResponseContext` dataclass, `set_preference` / `get_preference` helpers, context manager support, `session_start` / `session_end` audit events, and `SessionError`.
+- **Tests:** `tests/test_day3_migrations_prefs.py` (22 tests) + `tests/test_day3_session.py` (17 tests). All 56 tests (Day 1 + Day 2 + Day 3) passing.
+- **Documentation:** Updated `README.md`, `docs/ARCHITECTURE.md`, `docs/DAILY_PROGRESS.md`; generated `docs/KAREN_Day3_Final_Audit_Report.pdf`.
+
+### Notes & Constraints Honored
+- No voice recognition, TTS, LLM integration, or desktop automation implemented.
+- No new third-party packages installed.
+- All tests used isolated `tempfile.TemporaryDirectory()` databases; `data/karen.db` not touched.
+- No commit or push performed without user approval.
+
+### Remaining / Deferred Work
+- Real AI response generation (Day 4-5: Ollama integration + hybrid AI router).
+- Voice pipeline: STT, female TTS, `"Hey KAREN"` wake-word detector.
+- Windows desktop automation (`karen.automation`) with governance gating.
+
+### Next (Day 4 Preparation)
+- Install and verify Ollama; select and test local model (e.g., `llama3.1:8b`).
+- Implement `karen.ai` local adapter, cloud adapter, and `auto`/`local`/`cloud` router.
+- Wire AI router output into `AssistantSession.process_message()` as a real `ai_response`.

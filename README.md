@@ -2,7 +2,7 @@
 
 **KAREN** is a hybrid online/offline desktop AI assistant being built for **Windows 11** in **Python 3.11** over a **35-day** delivery roadmap.
 
-> **Current Status (Day 2):** Environment foundation, centralized configuration (`karen.config`), SQLite persistent memory (`karen.memory`), and governance/audit logging (`karen.governance`) are implemented and tested. Voice synthesis, wake-word detection, AI routing, and Windows automation modules are **not yet implemented**—settings such as `preferred_voice = female` and `wake_word = Hey KAREN` remain configuration preferences only.
+> **Current Status (Day 3):** Environment foundation, centralized configuration (`karen.config`), SQLite persistent memory with schema versioning/migrations (`karen.memory`), governance/audit logging (`karen.governance`), user preferences (`karen.memory.preferences`), and central assistant session coordinator (`karen.session`) are implemented and tested. Voice synthesis, wake-word detection, AI routing, and Windows automation modules are **not yet implemented**—settings such as `preferred_voice = female` and `wake_word = Hey KAREN` remain configuration preferences only.
 
 ## Target Identity
 - **Name:** KAREN
@@ -31,16 +31,20 @@ KAREN/
 │   ├── ui/                      # Desktop UI boundary
 │   ├── voice/                   # Voice capture, wake-word, STT/TTS boundary
 │   ├── ai/                      # Local/cloud AI providers & model routing boundary
-│   ├── memory/                  # SQLite database manager & conversation persistence
+│   ├── memory/                  # SQLite database manager, migrations, conversations & preferences
 │   ├── automation/              # Windows 11 automation boundary
 │   ├── security/                # Cybersecurity analysis boundary
 │   ├── documents/               # Document intelligence boundary
 │   ├── productivity/            # Productivity workflows boundary
-│   └── governance/              # Permission policy & audit logging foundation
+│   ├── governance/              # Permission policy & audit logging foundation
+│   └── session.py               # Central AssistantSession coordinator (Day 3)
 └── tests/
+    ├── manual_memory_test.py    # Interactive Day 2 persistence test script
     ├── test_day1_environment.py # Day 1 environment & configuration tests
     ├── test_day2_memory.py      # Day 2 SQLite & conversation memory tests
-    └── test_day2_governance.py  # Day 2 governance & audit trail tests
+    ├── test_day2_governance.py  # Day 2 governance & audit trail tests
+    ├── test_day3_migrations_prefs.py  # Day 3 schema migrations & preferences
+    └── test_day3_session.py     # Day 3 assistant session coordinator tests
 ```
 
 ## Quick Start (PowerShell)
