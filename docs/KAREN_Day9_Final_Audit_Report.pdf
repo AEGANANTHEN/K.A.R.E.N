@@ -1,0 +1,178 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 4402 >>
+stream
+BT /F2 18 Tf 56.0 760.0 Td (KAREN - Day 9 Final Audit Report) Tj ET
+BT /F1 10 Tf 56.0 743.0 Td (Hands-Free Conversation: stop-on-pause recording, sentence-by-sentence speech, auto-send, /talk mode) Tj ET
+BT /F1 10 Tf 56.0 726.0 Td (Date: 2026-12-05 | Windows 11, Python 3.11.5 \(.venv\) | llama3.2:3b | Whisper base.en | Microsoft) Tj ET
+BT /F1 10 Tf 56.0 712.0 Td (Zira) Tj ET
+BT /F1 10 Tf 56.0 695.0 Td (Overall status: COMPLETE \(live microphone test of the new modes pending with the user\)) Tj ET
+BT /F2 13 Tf 56.0 664.0 Td (1. Executive summary) Tj ET
+BT /F1 10 Tf 56.0 647.0 Td (Day 9 removes the friction found in the user's live Day 8 test. Recording now ends automatically) Tj ET
+BT /F1 10 Tf 56.0 633.0 Td (when the user stops talking; KAREN starts speaking after the first sentence while the rest of the) Tj ET
+BT /F1 10 Tf 56.0 619.0 Td (answer is still being generated; confident transcripts are sent without an extra key press; and) Tj ET
+BT /F1 10 Tf 56.0 605.0 Td (/talk provides a hands-free listen-answer-listen loop. 246 automated tests pass \(211 earlier + 35) Tj ET
+BT /F1 10 Tf 56.0 591.0 Td (new\) and a real-component run passed 11/11, with speech starting 8.3 s before the full reply was) Tj ET
+BT /F1 10 Tf 56.0 577.0 Td (ready on a long answer.) Tj ET
+BT /F2 13 Tf 56.0 546.0 Td (2. Objectives \(from the user's Day 8 feedback + roadmap; no separate spec) Tj ET
+BT /F2 13 Tf 56.0 526.0 Td (supplied\)) Tj ET
+BT /F1 10 Tf 68.0 509.0 Td (- A. Stop recording when the user stops talking - DONE \(EndpointDetector + record_until_silence\)) Tj ET
+BT /F1 10 Tf 68.0 492.0 Td (- B. Speak sooner - DONE \(StreamingSpeaker + persistent PowerShellSpeechServer\)) Tj ET
+BT /F1 10 Tf 68.0 475.0 Td (- C. Fewer key presses - DONE \(KAREN_VOICE_CONFIRM=auto, threshold 0.75\)) Tj ET
+BT /F1 10 Tf 68.0 458.0 Td (- D. Hands-free conversation - DONE \(/talk\)) Tj ET
+BT /F1 10 Tf 68.0 441.0 Td (- 'Hey KAREN' wake word - deferred to Day 10) Tj ET
+BT /F2 13 Tf 56.0 410.0 Td (3. Architecture changes) Tj ET
+BT /F3 8 Tf 64.0 396.0 Td (/talk -> consent once -> loop:) Tj ET
+BT /F3 8 Tf 64.0 385.0 Td (  AudioRecorder.record_until_silence \(EndpointDetector in audio callback\)   [voice.record_audio]) Tj ET
+BT /F3 8 Tf 64.0 374.0 Td (  -> Whisper transcribe \(no_speech turns skip STT\)                          [voice.transcribe]) Tj ET
+BT /F3 8 Tf 64.0 363.0 Td (  -> stop phrase? leave | confidence < 0.75? spoken re-ask, nothing sent) Tj ET
+BT /F3 8 Tf 64.0 352.0 Td (  -> AssistantSession.process_message\(on_token=print + speaker.feed\)        [memory.*, ai.generate]) Tj ET
+BT /F3 8 Tf 64.0 341.0 Td (  -> StreamingSpeaker -> PowerShellSpeechServer \(one process per reply\)     [voice.speak]) Tj ET
+BT /F3 8 Tf 64.0 330.0 Td (  -> listen again only after speech finished \(half-duplex\)) Tj ET
+BT /F1 10 Tf 68.0 312.0 Td (- vad.py: 30 ms RMS frames, noise-floor calibration \(20th percentile, capped at 500\), threshold x3) Tj ET
+BT /F1 10 Tf 68.0 298.0 Td (  clamped 250-2500, 0.15 s to start, 0.9 s silence to end, 6 s no-speech timeout.) Tj ET
+BT /F1 10 Tf 68.0 281.0 Td (- Recorder: optional endpoint fed from the audio callback; stream is never stopped inside its own) Tj ET
+BT /F1 10 Tf 68.0 267.0 Td (  callback.) Tj ET
+BT /F1 10 Tf 68.0 250.0 Td (- speaker.py: sentence splitter, ordered worker, total character budget, instant stop\(\); server) Tj ET
+BT /F1 10 Tf 68.0 236.0 Td (  protocol = base64 JSON lines with ready/ok/err acknowledgements.) Tj ET
+BT /F1 10 Tf 68.0 219.0 Td (- Pipeline: listen\(until_silence=\), needs_confirmation\(\), open_speaker\(\); chat: /voice stop-on-) Tj ET
+BT /F1 10 Tf 68.0 205.0 Td (  pause, /talk, Ctrl+C interrupts speech.) Tj ET
+BT /F2 13 Tf 56.0 174.0 Td (4. Files created) Tj ET
+BT /F1 10 Tf 68.0 157.0 Td (- src/karen/voice/vad.py, src/karen/voice/speaker.py) Tj ET
+BT /F1 10 Tf 68.0 140.0 Td (- tests/test_day9_handsfree.py \(35 tests\), tests/manual_day9_handsfree_test.py) Tj ET
+BT /F1 10 Tf 68.0 123.0 Td (- tools/generate_day9_report.py, docs/KAREN_Day9_Final_Audit_Report.pdf) Tj ET
+BT /F2 13 Tf 56.0 92.0 Td (5. Files modified) Tj ET
+BT /F1 10 Tf 68.0 75.0 Td (- src/karen/voice/recorder.py \(record_until_silence, endpoint\), _powershell.py \(start_powershell,) Tj ET
+BT /F1 10 Tf 68.0 61.0 Td (  encode_line\), tts.py \(open_stream\), pipeline.py) Tj ET
+BT /F1 8 Tf 56 30 Td (KAREN Day 9 Final Audit Report - page 1 of 3) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 4615 >>
+stream
+BT /F1 10 Tf 68.0 772.0 Td (- src/karen/chat.py \(/voice, /talk, streaming speech, announce, is_stop_phrase\),) Tj ET
+BT /F1 10 Tf 68.0 758.0 Td (  src/karen/config.py \(4 settings\)) Tj ET
+BT /F1 10 Tf 68.0 741.0 Td (- tests/test_day8_voice.py: chat test class pins KAREN_VOICE_CONFIRM=always \(default changed to) Tj ET
+BT /F1 10 Tf 68.0 727.0 Td (  auto\)) Tj ET
+BT /F1 10 Tf 68.0 710.0 Td (- .env.example, README.md, docs/ARCHITECTURE.md, docs/DAILY_PROGRESS.md,) Tj ET
+BT /F1 10 Tf 68.0 696.0 Td (  docs/DEVELOPMENT_ROADMAP.md) Tj ET
+BT /F2 13 Tf 56.0 665.0 Td (6. Dependencies) Tj ET
+BT /F1 10 Tf 56.0 648.0 Td (None added on Day 9 \(standard library only\). Uses the Day 8 follow-up faster-whisper install.) Tj ET
+BT /F2 13 Tf 56.0 617.0 Td (7. Automated test results \(Day 9\)) Tj ET
+BT /F1 10 Tf 56.0 600.0 Td (tests/test_day9_handsfree.py: 35 passed \(+3 subtests\), 0 failed, 0 skipped.) Tj ET
+BT /F1 10 Tf 68.0 583.0 Td (- Detector \(9\): RMS, end after silence, immediate speech, pause between words, no-speech timeout,) Tj ET
+BT /F1 10 Tf 68.0 569.0 Td (  short click ignored, noisy room, odd chunk sizes, settings validation) Tj ET
+BT /F1 10 Tf 68.0 552.0 Td (- Recorder with a scripted microphone \(4\): stops on pause, no speech, cap while talking, consent) Tj ET
+BT /F1 10 Tf 68.0 535.0 Td (- Sentence splitter \(2\), streaming speaker \(4: order/flush/sanitize, budget, error stop, instant) Tj ET
+BT /F1 10 Tf 68.0 521.0 Td (  interrupt\), speech server protocol incl. injection string, err, timeout+kill, fatal \(2\)) Tj ET
+BT /F1 10 Tf 68.0 504.0 Td (- Pipeline \(4\): VAD settings from config, no-speech skips STT and deletes file, confirm policies,) Tj ET
+BT /F1 10 Tf 68.0 490.0 Td (  governed speaker) Tj ET
+BT /F1 10 Tf 68.0 473.0 Td (- Chat \(8\): auto-send + spoken sentences, ask when unsure, fixed seconds, /talk until stop phrase,) Tj ET
+BT /F1 10 Tf 68.0 459.0 Td (  low-confidence re-ask, two silences + Ctrl+C, cancel, stop phrases) Tj ET
+BT /F1 10 Tf 68.0 442.0 Td (- REAL Windows \(2\): persistent synthesizer at volume 0 speaks streamed sentences; detector ends a) Tj ET
+BT /F1 10 Tf 68.0 428.0 Td (  real Zira utterance correctly) Tj ET
+BT /F2 13 Tf 56.0 397.0 Td (8. Regression test results) Tj ET
+BT /F3 8 Tf 64.0 383.0 Td (Day 1-5: 85   Day 6: 44   Day 7: 35   Day 8: 35 + Whisper 12   Day 9: 35) Tj ET
+BT /F3 8 Tf 64.0 372.0 Td (TOTAL pytest      246 passed, 0 failed, 0 skipped \(+17 subtests\)) Tj ET
+BT /F3 8 Tf 64.0 361.0 Td (unittest discover Ran 246 tests: OK) Tj ET
+BT /F3 8 Tf 64.0 350.0 Td (compileall OK; import check 37/37 modules) Tj ET
+BT /F2 13 Tf 56.0 318.0 Td (9. Manual verification \(real components\)) Tj ET
+BT /F1 10 Tf 56.0 301.0 Td (tests/manual_day9_handsfree_test.py: Zira-spoken questions with room noise fed through a stand-in) Tj ET
+BT /F1 10 Tf 56.0 287.0 Td (microphone into the REAL AudioRecorder + detector, then Whisper, streaming llama3.2:3b and the) Tj ET
+BT /F1 10 Tf 56.0 273.0 Td (persistent Zira process at volume 0.) Tj ET
+BT /F3 8 Tf 64.0 259.0 Td (HEARD : Hey Karen, give me three quick tips for staying focused while studying.  \(0.69\)) Tj ET
+BT /F3 8 Tf 64.0 248.0 Td (KAREN : Here are three quick tips ... Pomodoro Technique ... eliminate distractions ... music ...) Tj ET
+BT /F3 8 Tf 64.0 237.0 Td (TIMING: first sentence spoken after 14.3 s; full reply ready after 22.6 s \(cold model\); 6 sentences) Tj ET
+BT /F3 8 Tf 64.0 226.0 Td (HEARD : Which tip did you mention first?  \(0.85\)) Tj ET
+BT /F3 8 Tf 64.0 215.0 Td (KAREN : The Pomodoro Technique was the first tip I mentioned. ...) Tj ET
+BT /F3 8 Tf 64.0 204.0 Td (TIMING: first sentence spoken after 3.4 s; full reply ready after 5.0 s) Tj ET
+BT /F3 8 Tf 64.0 193.0 Td (SILENT: I didn't hear anything. Please try again. \(after 6.1 s\)) Tj ET
+BT /F1 10 Tf 56.0 175.0 Td (Result 11/11 PASS. Day 8 hardware test \(user, earlier today\): mic + Whisper + spoken replies heard) Tj ET
+BT /F1 10 Tf 56.0 161.0 Td (aloud - confirmed. The new /voice stop-on-pause and /talk modes have not yet been tried by the user) Tj ET
+BT /F1 10 Tf 56.0 147.0 Td (on the real microphone.) Tj ET
+BT /F2 13 Tf 56.0 116.0 Td (10. Security and privacy audit) Tj ET
+BT /F1 10 Tf 68.0 99.0 Td (- Microphone still requires explicit consent: Enter for /voice; one explicit start prompt for) Tj ET
+BT /F1 10 Tf 68.0 85.0 Td (  /talk, with clear 'listening' markers and three ways to stop.) Tj ET
+BT /F1 10 Tf 68.0 68.0 Td (- Half-duplex: the microphone is never open while KAREN speaks, and no background listening exists) Tj ET
+BT /F1 8 Tf 56 30 Td (KAREN Day 9 Final Audit Report - page 2 of 3) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 2496 >>
+stream
+BT /F1 10 Tf 68.0 772.0 Td (  outside /talk.) Tj ET
+BT /F1 10 Tf 68.0 755.0 Td (- Low-confidence speech in /talk is never sent; KAREN asks to repeat.) Tj ET
+BT /F1 10 Tf 68.0 738.0 Td (- Speech server script is a constant; sentences travel only as base64 data lines \(tested with an) Tj ET
+BT /F1 10 Tf 68.0 724.0 Td (  injection string\).) Tj ET
+BT /F1 10 Tf 68.0 707.0 Td (- Recordings deleted after each turn \(also no-speech turns\); audit holds counts/confidence only.) Tj ET
+BT /F1 10 Tf 68.0 690.0 Td (- Model output is still only displayed/spoken, never executed.) Tj ET
+BT /F2 13 Tf 56.0 659.0 Td (11. Problems encountered and fixes) Tj ET
+BT /F1 10 Tf 68.0 642.0 Td (- Steady speech from the first instant inflated the noise calibration so speech was never detected) Tj ET
+BT /F1 10 Tf 68.0 628.0 Td (  -> noise floor capped at RMS 500 \(found by unit test\).) Tj ET
+BT /F1 10 Tf 68.0 611.0 Td (- Killing the speech process during stop\(\) logged a false error -> intentional interrupts are not) Tj ET
+BT /F1 10 Tf 68.0 597.0 Td (  errors.) Tj ET
+BT /F1 10 Tf 68.0 580.0 Td (- Test/verification harness issues \(fake mic faster than real time; volume-0 voice also muted the) Tj ET
+BT /F1 10 Tf 68.0 566.0 Td (  test questions\) -> fixed in the harness, not the product.) Tj ET
+BT /F2 13 Tf 56.0 535.0 Td (12. Remaining limitations) Tj ET
+BT /F1 10 Tf 68.0 518.0 Td (- Energy-based detection can be fooled by loud steady noise \(fans, music\); thresholds are) Tj ET
+BT /F1 10 Tf 68.0 504.0 Td (  configurable.) Tj ET
+BT /F1 10 Tf 68.0 487.0 Td (- No barge-in: you cannot interrupt KAREN by talking, only with Ctrl+C.) Tj ET
+BT /F1 10 Tf 68.0 470.0 Td (- First reply after the model loads still takes ~14 s to start.) Tj ET
+BT /F1 10 Tf 68.0 453.0 Td (- Displayed/streamed text may include markdown that is stripped only for speech.) Tj ET
+BT /F1 10 Tf 68.0 436.0 Td (- No wake word yet.) Tj ET
+BT /F2 13 Tf 56.0 405.0 Td (13. Day 10 recommendations) Tj ET
+BT /F1 10 Tf 68.0 388.0 Td (- 'Hey KAREN' wake word: offline, opt-in, clear on/off and listening indicator, phrase detection) Tj ET
+BT /F1 10 Tf 68.0 374.0 Td (  on short speech segments \(Whisper is already installed\).) Tj ET
+BT /F1 10 Tf 68.0 357.0 Td (- Optional /miccheck to show noise and speech levels and suggest VAD settings.) Tj ET
+BT /F1 10 Tf 68.0 340.0 Td (- Keep the model warm \(Ollama keep_alive\) to avoid the 14 s first-reply delay.) Tj ET
+BT /F1 8 Tf 56 30 Td (KAREN Day 9 Final Audit Report - page 3 of 3) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Title (KAREN Day 9 Final Audit Report) /Producer (tools/report_pdf.py) >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000134 00000 n 
+0000000231 00000 n 
+0000000333 00000 n 
+0000000428 00000 n 
+0000004882 00000 n 
+0000005028 00000 n 
+0000009695 00000 n 
+0000009841 00000 n 
+0000012390 00000 n 
+0000012538 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R /Info 12 0 R >>
+startxref
+12632
+%%EOF

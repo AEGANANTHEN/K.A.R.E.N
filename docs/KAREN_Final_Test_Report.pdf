@@ -1,0 +1,214 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 4962 >>
+stream
+BT /F2 18 Tf 56.0 760.0 Td (KAREN - Final Test Report) Tj ET
+BT /F1 10 Tf 56.0 743.0 Td (Version 1.0.0 | 5 December 2026 | Windows 11, Intel Iris Xe, 15.7 GB RAM, Python 3.11.5 \(.venv\),) Tj ET
+BT /F1 10 Tf 56.0 729.0 Td (Ollama llama3.2:3b, Whisper base.en, Microsoft Zira) Tj ET
+BT /F1 10 Tf 56.0 712.0 Td (Only results actually observed are reported. Automated tests that use fakes do not prove hardware) Tj ET
+BT /F1 10 Tf 56.0 698.0 Td (behaviour; hardware behaviour is reported only from manual runs.) Tj ET
+BT /F2 13 Tf 56.0 667.0 Td (1. Automated test results) Tj ET
+BT /F1 10 Tf 56.0 650.0 Td (Command: .venv\\Scripts\\python.exe -m pytest -v   \(also: python -m unittest discover -s tests\)) Tj ET
+BT /F3 8 Tf 64.0 636.0 Td (Suite                              Tests  Result) Tj ET
+BT /F3 8 Tf 64.0 625.0 Td (test_day1_environment.py               6  passed) Tj ET
+BT /F3 8 Tf 64.0 614.0 Td (test_day2_governance.py                4  passed) Tj ET
+BT /F3 8 Tf 64.0 603.0 Td (test_day2_memory.py                    7  passed) Tj ET
+BT /F3 8 Tf 64.0 592.0 Td (test_day3_migrations_prefs.py         22  passed) Tj ET
+BT /F3 8 Tf 64.0 581.0 Td (test_day3_session.py                  17  passed) Tj ET
+BT /F3 8 Tf 64.0 570.0 Td (test_day4_audio.py                    10  passed) Tj ET
+BT /F3 8 Tf 64.0 559.0 Td (test_day5_ai.py                       19  passed) Tj ET
+BT /F3 8 Tf 64.0 548.0 Td (test_day6_orchestration.py            44  passed) Tj ET
+BT /F3 8 Tf 64.0 537.0 Td (test_day7_assistant_loop.py           35  passed) Tj ET
+BT /F3 8 Tf 64.0 526.0 Td (test_day8_voice.py                    35  passed) Tj ET
+BT /F3 8 Tf 64.0 515.0 Td (test_day8_whisper.py                  12  passed) Tj ET
+BT /F3 8 Tf 64.0 504.0 Td (test_day9_handsfree.py                35  passed) Tj ET
+BT /F3 8 Tf 64.0 493.0 Td (test_final_features.py                34  passed) Tj ET
+BT /F3 8 Tf 64.0 482.0 Td (test_final_gui.py                     13  passed) Tj ET
+BT /F3 8 Tf 64.0 471.0 Td (test_final_voice_actions.py           12  passed) Tj ET
+BT /F3 8 Tf 64.0 460.0 Td (TOTAL                                305  passed, 0 failed, 0 skipped \(+30 subtests\), 772 s) Tj ET
+BT /F1 10 Tf 68.0 442.0 Td (- compileall src tests tools: OK. Import check: all karen modules import.) Tj ET
+BT /F1 10 Tf 68.0 425.0 Td (- Runtime: 772 s for the final run \(earlier full runs 200-270 s; ~70 s before real-engine tests) Tj ET
+BT /F1 10 Tf 68.0 411.0 Td (  existed\). Several tests drive the real Windows speech engines and Whisper while Ollama keeps its) Tj ET
+BT /F1 10 Tf 68.0 397.0 Td (  model resident; the final run also overlapped with model benchmarking on the same CPU. No test) Tj ET
+BT /F1 10 Tf 68.0 383.0 Td (  is skipped.) Tj ET
+BT /F2 13 Tf 56.0 352.0 Td (2. New automated coverage \(final sprint, 59 tests\)) Tj ET
+BT /F1 10 Tf 68.0 335.0 Td (- Voice control & new actions \(12\): website gating by URL guardian, http\(s\)-only and declines, web) Tj ET
+BT /F1 10 Tf 68.0 321.0 Td (  search / append-only notes / lock with audit, local time/date, intents, yes/no parsing,) Tj ET
+BT /F1 10 Tf 68.0 307.0 Td (  confirm_by_voice \(yes, no, silence, unclear twice\), hands-free spoken command with spoken yes /) Tj ET
+BT /F1 10 Tf 68.0 293.0 Td (  no / silence, spoken reminder + AI question, Whisper model fallback, name hotword and loudness) Tj ET
+BT /F1 10 Tf 68.0 279.0 Td (  normalisation.) Tj ET
+BT /F1 10 Tf 68.0 262.0 Td (- Productivity \(7\): schema v3, CRUD + ordering, validation/overdue, reminders fire) Tj ET
+BT /F1 10 Tf 68.0 248.0 Td (  once/snooze/delete, natural time parsing incl. invalid input, briefing, governance + audit) Tj ET
+BT /F1 10 Tf 68.0 234.0 Td (  privacy.) Tj ET
+BT /F1 10 Tf 68.0 217.0 Td (- URL guardian \(5\): 13 classification cases, explanations and no 'safe' claim, specific) Tj ET
+BT /F1 10 Tf 68.0 203.0 Td (  indicators, URL extraction, audit holds domain only and no network without consent.) Tj ET
+BT /F1 10 Tf 68.0 186.0 Td (- Documents \(4\): TXT/DOCX/real project PDF, rejections \(exe, binary, bad zip, empty, missing, XML) Tj ET
+BT /F1 10 Tf 68.0 172.0 Td (  entity\), chunking/retrieval, untrusted-data prompting.) Tj ET
+BT /F1 10 Tf 68.0 155.0 Td (- Desktop actions \(6\): read actions without prompts, confirmation + audit \(allowed/denied/pending,) Tj ET
+BT /F1 10 Tf 68.0 141.0 Td (  broken dialog = no\), blocked executables, sandbox escapes, organize without overwrite + exact) Tj ET
+BT /F1 10 Tf 68.0 127.0 Td (  undo, intent parser.) Tj ET
+BT /F1 10 Tf 68.0 110.0 Td (- Hybrid AI \(4\): secret redaction, Anthropic request shape/redaction/errors, explicit consent) Tj ET
+BT /F1 10 Tf 68.0 96.0 Td (  required, router fallback + audit + local-only mode.) Tj ET
+BT /F1 10 Tf 68.0 79.0 Td (- Vision \(3\): honest status \(no model / no capability / offline\), analysis with a vision model,) Tj ET
+BT /F1 10 Tf 68.0 65.0 Td (  image validation.) Tj ET
+BT /F1 8 Tf 56 30 Td (KAREN Final Test Report - page 1 of 3) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 5601 >>
+stream
+BT /F1 10 Tf 68.0 772.0 Td (- Wake word \(2\): matcher; opt-in listening deletes every segment, stops on request, audits) Tj ET
+BT /F1 10 Tf 68.0 758.0 Td (  detections only.) Tj ET
+BT /F1 10 Tf 68.0 741.0 Td (- Commands & KarenApp \(3\): 8 local command kinds, declined action changes nothing, AI status/chat.) Tj ET
+BT /F1 10 Tf 68.0 724.0 Td (- GUI integration \(13\): real reply + persistence + continuation, AI failure saves nothing,) Tj ET
+BT /F1 10 Tf 68.0 710.0 Td (  open/new/delete conversation, speak replies, chat commands incl. declined permission, desktop) Tj ET
+BT /F1 10 Tf 68.0 696.0 Td (  page, tasks + reminder notification + briefing, security page, documents page, push-to-talk) Tj ET
+BT /F1 10 Tf 68.0 682.0 Td (  \(confident / unsure\), memory page + purge, settings save preserving other .env lines.) Tj ET
+BT /F2 13 Tf 56.0 651.0 Td (3. Manual verification - real components) Tj ET
+BT /F3 8 Tf 64.0 637.0 Td (Test                                             Result   Evidence) Tj ET
+BT /F3 8 Tf 64.0 626.0 Td (Real desktop app + real backend \(manual_gui_check\) 9/9 PASS  window, AI pill 'ready', real replies,) Tj ET
+BT /F3 8 Tf 64.0 615.0 Td (                                                            SQLite persistence, declined permission,) Tj ET
+BT /F3 8 Tf 64.0 604.0 Td (                                                            tasks/reminders, URL verdict, PDF, audit) Tj ET
+BT /F3 8 Tf 64.0 593.0 Td (Real multi-turn context \(Day 6 script\)            9/9 PASS  'You asked me to tell you a fun fact...') Tj ET
+BT /F3 8 Tf 64.0 582.0 Td (Streaming + conversation mgmt \(Day 7 script\)     10/10 PASS 27 streamed chunks; list/rename/delete) Tj ET
+BT /F3 8 Tf 64.0 571.0 Td (Voice chain Zira->Whisper->LLM->Zira \(Day 8\)      9/9 PASS  exact transcripts \(0.72 / 0.83\)) Tj ET
+BT /F3 8 Tf 64.0 560.0 Td (Hands-free chain, real recorder+VAD \(Day 9\)     11/11 PASS  speech started 8.3 s before full reply) Tj ET
+BT /F3 8 Tf 64.0 549.0 Td (User microphone test \(Day 8, by the user\)          PASS     'Hey Karen, how are you?' \(0.82\);) Tj ET
+BT /F3 8 Tf 64.0 538.0 Td (                                                            replies heard aloud \(confirmed by user\)) Tj ET
+BT /F3 8 Tf 64.0 527.0 Td (Real CLI with local commands + real AI             PASS     task, reminder, list, URL, declined) Tj ET
+BT /F3 8 Tf 64.0 516.0 Td (                                                            Notepad, 'Paris', briefing) Tj ET
+BT /F3 8 Tf 64.0 505.0 Td (Real document Q&A \(DOCX\)                           PASS     'budget 42,000 rupees, deadline 15 Jan';) Tj ET
+BT /F3 8 Tf 64.0 494.0 Td (                                                            injected instruction ignored) Tj ET
+BT /F3 8 Tf 64.0 483.0 Td (Real PDF summary \(3-page report, CPU\)              PASS     accurate summary, 62.3 s \(streamed\)) Tj ET
+BT /F3 8 Tf 64.0 472.0 Td (Real database migration v2 -> v3                   PASS     3 conversations / 12 messages identical) Tj ET
+BT /F3 8 Tf 64.0 461.0 Td (STT benchmark, 32 utterances \(manual_stt_benchmark\) small.en 3.1% WER 2.3 s | base.en 4.2% 0.75 s) Tj ET
+BT /F3 8 Tf 64.0 450.0 Td (Packaged KAREN.exe fresh start + STT self-test     PASS     open 60 s; 'Hey Karen, open notepad') Tj ET
+BT /F3 8 Tf 64.0 439.0 Td (Real GUI re-run with speech warm-up                9/9 PASS 'Speech: whisper small.en ready') Tj ET
+BT /F3 8 Tf 64.0 428.0 Td (python -m karen --doctor                           READY    14/14 OK) Tj ET
+BT /F2 13 Tf 56.0 396.0 Td (4. Not manually verified) Tj ET
+BT /F1 10 Tf 68.0 379.0 Td (- Hands-free /talk, 'Hey KAREN' wake word and spoken yes/no confirmation with the user's own) Tj ET
+BT /F1 10 Tf 68.0 365.0 Td (  microphone \(pending user\). small.en has not yet been tried with the user's real voice.) Tj ET
+BT /F1 10 Tf 68.0 348.0 Td (- Cloud AI \(no Anthropic key configured\) and Google Safe Browsing \(no key\).) Tj ET
+BT /F1 10 Tf 68.0 331.0 Td (- Screenshot understanding: BLOCKED - no vision-capable model installed \(status reported honestly) Tj ET
+BT /F1 10 Tf 68.0 317.0 Td (  in the app\).) Tj ET
+BT /F1 10 Tf 68.0 300.0 Td (- Opening real applications from the GUI test \(prompts were declined by design during automated) Tj ET
+BT /F1 10 Tf 68.0 286.0 Td (  runs; launching was verified with a fake launcher\).) Tj ET
+BT /F2 13 Tf 56.0 255.0 Td (5. Defects found during testing and fixed) Tj ET
+BT /F1 10 Tf 68.0 238.0 Td (- Long prompts silently truncated / document summary timeout -> num_ctx 8192 + streaming.) Tj ET
+BT /F1 10 Tf 68.0 221.0 Td (- URL analyzer: free text treated as URL; punycode hyphens; assumed-scheme penalty; missed) Tj ET
+BT /F1 10 Tf 68.0 207.0 Td (  'micros0ft-login' typosquat.) Tj ET
+BT /F1 10 Tf 68.0 190.0 Td (- VAD: steady speech from the first instant never detected \(noise floor not capped\).) Tj ET
+BT /F1 10 Tf 68.0 173.0 Td (- GUI: empty/narrow chat bubbles, '&' rendered as mnemonic, clipped button, unthemed chat area;) Tj ET
+BT /F1 10 Tf 68.0 159.0 Td (  job emitting after close.) Tj ET
+BT /F1 10 Tf 68.0 142.0 Td (- Speech: intentional stop logged as an error; recognizer 'No audio input' at end of WAV; long) Tj ET
+BT /F1 10 Tf 68.0 128.0 Td (  hotword list dropped spoken first words; 'yes, no wait' was accepted as yes \(now refusal words) Tj ET
+BT /F1 10 Tf 68.0 114.0 Td (  anywhere mean no\).) Tj ET
+BT /F1 10 Tf 68.0 97.0 Td (- Packaging: packaged app closed shortly after start \(Whisper stack first imported on a worker) Tj ET
+BT /F1 10 Tf 68.0 83.0 Td (  thread\).) Tj ET
+BT /F1 8 Tf 56 30 Td (KAREN Final Test Report - page 2 of 3) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 5732 >>
+stream
+BT /F2 13 Tf 56.0 766.0 Td (6. Windows deployment) Tj ET
+BT /F1 10 Tf 68.0 749.0 Td (- Command: powershell -ExecutionPolicy Bypass -File tools\\build_exe.ps1 -IncludeWhisperModel) Tj ET
+BT /F1 10 Tf 68.0 735.0 Td (  \(PyInstaller 6.22.3, one-folder, windowed\). Result: dist\\KAREN\\KAREN.exe, folder 940 MB) Tj ET
+BT /F1 10 Tf 68.0 721.0 Td (  including Whisper small.en \(464 MB\) and base.en \(141 MB\). Ollama and llama3.2:3b are NOT bundled) Tj ET
+BT /F1 10 Tf 68.0 707.0 Td (  and must be installed separately.) Tj ET
+BT /F1 10 Tf 68.0 690.0 Td (- First packaged build launched but closed ~3-18 s after start. Diagnosis: added logs\\crash.log) Tj ET
+BT /F1 10 Tf 68.0 676.0 Td (  \(faulthandler, excepthook, Qt aboutToQuit, close reason\). The window received a spontaneous) Tj ET
+BT /F1 10 Tf 68.0 662.0 Td (  close; bisection showed it happened only when the native Whisper stack \(faster-) Tj ET
+BT /F1 10 Tf 68.0 648.0 Td (  whisper/ctranslate2/onnxruntime/PyAV\) was first imported on a worker thread; an import probe on) Tj ET
+BT /F1 10 Tf 68.0 634.0 Td (  the main thread loaded all modules without problems.) Tj ET
+BT /F1 10 Tf 68.0 617.0 Td (- Fix: Whisper availability is checked with importlib.util.find_spec \(no import\), and the speech) Tj ET
+BT /F1 10 Tf 68.0 603.0 Td (  model is preloaded once on the GUI main thread at startup \(Speech status pill\).) Tj ET
+BT /F1 10 Tf 68.0 586.0 Td (- Verification of the fixed build on a fresh %LOCALAPPDATA%\\KAREN: app stayed open for the whole) Tj ET
+BT /F1 10 Tf 68.0 572.0 Td (  60 s test; .env created from .env.example; database created at schema v3; Whisper small.en found) Tj ET
+BT /F1 10 Tf 68.0 558.0 Td (  next to KAREN.exe; self-test transcribed a spoken 'Hey Karen, open Notepad.' on a worker thread) Tj ET
+BT /F1 10 Tf 68.0 544.0 Td (  as 'Hey Karen, open notepad' \(confidence 0.60\).) Tj ET
+BT /F1 10 Tf 68.0 527.0 Td (- User data for the packaged app lives in %LOCALAPPDATA%\\KAREN \(.env, data\\karen.db,) Tj ET
+BT /F1 10 Tf 68.0 513.0 Td (  logs\\karen.log, logs\\crash.log\). Not code-signed: Windows SmartScreen may warn on first launch.) Tj ET
+BT /F2 13 Tf 56.0 482.0 Td (7. Health check output \(real system\)) Tj ET
+BT /F3 8 Tf 64.0 468.0 Td ([OK] Python 3.11.5 | [OK] .venv | [OK] .env | [OK] Configuration \(auto, llama3.2:3b, 60s\)) Tj ET
+BT /F3 8 Tf 64.0 457.0 Td ([OK] Cloud API keys: none set \(offline-only\) | [OK] Database integrity ok | [OK] Schema v3) Tj ET
+BT /F3 8 Tf 64.0 446.0 Td ([OK] Stored data: 3 conversations, 12 messages | [OK] Logs writable | [OK] Ollama reachable) Tj ET
+BT /F3 8 Tf 64.0 435.0 Td ([OK] AI model llama3.2:3b | [OK] TTS Microsoft Zira Desktop \(Female\) | [OK] STT Whisper offline) Tj ET
+BT /F3 8 Tf 64.0 424.0 Td ([OK] Microphone: Microsoft Sound Mapper - Input   =>   READY \(0 failed, 0 warnings, 14 checks\)) Tj ET
+BT /F2 13 Tf 56.0 392.0 Td (8. Feature classification) Tj ET
+BT /F3 8 Tf 64.0 378.0 Td (Local AI chat \(Ollama llama3.2:3b\), personality, context, streaming  IMPLEMENTED AND VERIFIED) Tj ET
+BT /F3 8 Tf 64.0 367.0 Td (Conversation persistence, continue/rename/delete/purge               IMPLEMENTED AND VERIFIED) Tj ET
+BT /F3 8 Tf 64.0 356.0 Td (Desktop application \(PySide6\) wired to the real backend              IMPLEMENTED AND VERIFIED) Tj ET
+BT /F3 8 Tf 64.0 345.0 Td (Voice input: push-to-talk, stop-on-pause, Whisper small.en STT       IMPLEMENTED AND VERIFIED \(user mic test, ) Tj ET
+BT /F3 8 Tf 64.0 334.0 Td (Day 8\)) Tj ET
+BT /F3 8 Tf 64.0 323.0 Td (Voice output: Zira female voice, sentence streaming, stop            IMPLEMENTED AND VERIFIED \(heard by user\)) Tj ET
+BT /F3 8 Tf 64.0 312.0 Td (Hands-free /talk mode                                                IMPLEMENTED, NOT MANUALLY VERIFIED \(real ) Tj ET
+BT /F3 8 Tf 64.0 301.0 Td (components with stand-in mic\)) Tj ET
+BT /F3 8 Tf 64.0 290.0 Td ('Hey KAREN' wake word + spoken commands with spoken yes/no           IMPLEMENTED, NOT MANUALLY VERIFIED \(fakes) Tj ET
+BT /F3 8 Tf 64.0 279.0 Td ( + engines\)) Tj ET
+BT /F3 8 Tf 64.0 268.0 Td (Open website \(URL-guardian gated\), web search, notes, lock PC        IMPLEMENTED AND VERIFIED \(fake ) Tj ET
+BT /F3 8 Tf 64.0 257.0 Td (browser/locker\)) Tj ET
+BT /F3 8 Tf 64.0 246.0 Td (Tasks, reminders + notifications, daily briefing                     IMPLEMENTED AND VERIFIED) Tj ET
+BT /F3 8 Tf 64.0 235.0 Td (Document intelligence \(PDF/DOCX/TXT summary + Q&A\)                   IMPLEMENTED AND VERIFIED) Tj ET
+BT /F3 8 Tf 64.0 224.0 Td (URL security guardian \(offline heuristics\)                           IMPLEMENTED AND VERIFIED) Tj ET
+BT /F3 8 Tf 64.0 213.0 Td (Google Safe Browsing reputation check                                IMPLEMENTED, NOT MANUALLY VERIFIED \(no ) Tj ET
+BT /F3 8 Tf 64.0 202.0 Td (API key\)) Tj ET
+BT /F3 8 Tf 64.0 191.0 Td (Controlled desktop actions \(allowlist, sandbox, confirm, undo\)       IMPLEMENTED AND VERIFIED) Tj ET
+BT /F3 8 Tf 64.0 180.0 Td (Hybrid cloud AI \(Anthropic, explicit opt-in\)                         IMPLEMENTED, NOT MANUALLY VERIFIED \(no ) Tj ET
+BT /F3 8 Tf 64.0 169.0 Td (API key\)) Tj ET
+BT /F3 8 Tf 64.0 158.0 Td (Screenshot understanding \(local vision model\)                        BLOCKED \(no vision model installed; ) Tj ET
+BT /F3 8 Tf 64.0 147.0 Td (download needs approval\)) Tj ET
+BT /F3 8 Tf 64.0 136.0 Td (Windows executable \(PyInstaller\)                                     IMPLEMENTED AND VERIFIED ) Tj ET
+BT /F3 8 Tf 64.0 125.0 Td (\(dist\\KAREN\\KAREN.exe launches; packaged speech self-test passed\)) Tj ET
+BT /F3 8 Tf 64.0 114.0 Td (Log/IOC/system posture security analysis, OCR, semantic memory       DEFERRED) Tj ET
+BT /F1 8 Tf 56 30 Td (KAREN Final Test Report - page 3 of 3) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Title (KAREN Final Test Report) /Producer (tools/report_pdf.py) >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000134 00000 n 
+0000000231 00000 n 
+0000000333 00000 n 
+0000000428 00000 n 
+0000005442 00000 n 
+0000005588 00000 n 
+0000011241 00000 n 
+0000011387 00000 n 
+0000017172 00000 n 
+0000017320 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R /Info 12 0 R >>
+startxref
+17407
+%%EOF

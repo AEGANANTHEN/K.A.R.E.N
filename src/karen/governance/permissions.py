@@ -49,15 +49,23 @@ _CONFIRMATION_ACTIONS: dict[tuple[str, str], str] = {
 }
 
 _ALLOWED_ACTIONS: dict[tuple[str, str], str] = {
+    ("ai", "generate"): "Text generation with the configured local AI model is permitted.",
     ("config", "read"): "Configuration inspection is permitted.",
     ("documents", "read"): "Read-only document inspection is permitted.",
     ("memory", "create_conversation"): "Conversation creation is permitted.",
     ("memory", "delete_conversation"): "Deleting a single conversation is permitted.",
     ("memory", "read"): "Conversation history retrieval is permitted.",
+    ("memory", "rename_conversation"): "Renaming a single conversation is permitted.",
     ("memory", "save_message"): "Persisting conversation messages is permitted.",
     ("productivity", "read"): "Read-only productivity access is permitted.",
+    ("productivity", "write"): "Managing the user's own tasks and reminders is permitted.",
+    ("security", "analyze_url"): "Offline URL risk analysis (the URL is never visited) is permitted.",
+    ("documents", "extract"): "Reading a document the user selected is permitted.",
     ("security", "scan_readonly"): "Read-only security inspection is permitted.",
     ("system", "initialize_database"): "Database schema initialization is permitted.",
+    ("voice", "record_audio"): "Push-to-talk recording started explicitly by the user is permitted.",
+    ("voice", "transcribe"): "Offline transcription of the user's own recording is permitted.",
+    ("voice", "speak"): "Speaking assistant replies aloud is permitted.",
 }
 
 

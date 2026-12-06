@@ -1,9 +1,17 @@
-"""Cybersecurity analysis module for KAREN.
+"""Cybersecurity guardian: offline URL risk analysis (never visits URLs)."""
 
-Planned responsibilities:
-- Defensive local security posture checks, log/file inspection, and IOC triage.
-- Read-only analysis by default; remediation actions gated by `karen.governance`.
+from karen.security.url_analyzer import (
+    HIGH,
+    LOW,
+    SUSPICIOUS,
+    UNKNOWN,
+    Indicator,
+    URLAssessment,
+    URLGuardian,
+    analyze_url,
+    check_reputation,
+    extract_urls,
+)
 
-Status:
-    Day 1 architectural boundary only; analyzers are not yet implemented.
-"""
+__all__ = ["HIGH", "LOW", "SUSPICIOUS", "UNKNOWN", "Indicator", "URLAssessment", "URLGuardian",
+           "analyze_url", "check_reputation", "extract_urls"]

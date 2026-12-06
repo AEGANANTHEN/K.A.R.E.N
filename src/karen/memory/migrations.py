@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 
 from karen.memory.database import DatabaseError, DatabaseManager
 
-CURRENT_SCHEMA_VERSION = 2
+CURRENT_SCHEMA_VERSION = 3
 
 
 class MigrationError(DatabaseError):
@@ -49,10 +49,37 @@ CREATE TABLE IF NOT EXISTS user_preferences (
 CREATE INDEX IF NOT EXISTS idx_user_preferences_key ON user_preferences (key);
 """
 
+# V3 adds tasks and reminders (final sprint: productivity).
+_MIGRATION_V3 = """
+CREATE TABLE IF NOT EXISTS tasks (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    title        TEXT NOT NULL,
+    notes        TEXT NOT NULL DEFAULT '',
+    priority     TEXT NOT NULL DEFAULT 'normal' CHECK (priority IN ('low', 'normal', 'high')),
+    status       TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'done')),
+    due_at       TEXT,
+    created_at   TEXT NOT NULL,
+    updated_at   TEXT NOT NULL,
+    completed_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_tasks_status_due ON tasks (status, due_at);
+CREATE TABLE IF NOT EXISTS reminders (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    message    TEXT NOT NULL,
+    remind_at  TEXT NOT NULL,
+    task_id    INTEGER REFERENCES tasks (id) ON DELETE SET NULL,
+    status     TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'fired', 'dismissed')),
+    created_at TEXT NOT NULL,
+    fired_at   TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_reminders_status_time ON reminders (status, remind_at);
+"""
+
 # Ordered list of (version, sql).  Version 1 is a special stamp-only step.
 _MIGRATIONS: list[tuple[int, str]] = [
     (1, _MIGRATION_V1_STAMP),
     (2, _MIGRATION_V2),
+    (3, _MIGRATION_V3),
 ]
 
 

@@ -2,5 +2,5 @@
 
 from karen.config import KarenConfig, load_config
 
-__version__ = "0.1.0-dev"
+__version__ = "1.0.0"
 __all__ = ["KarenConfig", "__version__", "load_config"]

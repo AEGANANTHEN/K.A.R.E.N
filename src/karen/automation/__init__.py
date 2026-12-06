@@ -1,9 +1,15 @@
-"""Windows 11 automation module for KAREN.
+"""Controlled Windows desktop operations (allowlisted, sandboxed, confirmed, audited)."""
 
-Planned responsibilities:
-- Safe execution of approved Windows desktop, app, file, and system actions.
-- All privileged or side-effecting actions gated by `karen.governance`.
+from karen.automation.actions import (
+    ACTIONS,
+    APPS,
+    ActionError,
+    ActionRequest,
+    ActionResult,
+    DesktopActions,
+    default_roots,
+)
+from karen.automation.intents import parse_intent
 
-Status:
-    Day 1 architectural boundary only; automation handlers are not yet implemented.
-"""
+__all__ = ["ACTIONS", "APPS", "ActionError", "ActionRequest", "ActionResult", "DesktopActions",
+           "default_roots", "parse_intent"]

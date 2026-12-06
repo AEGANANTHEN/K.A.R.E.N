@@ -1,0 +1,181 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 3891 >>
+stream
+BT /F2 18 Tf 56.0 760.0 Td (KAREN - Day 7 Final Audit Report) Tj ET
+BT /F1 10 Tf 56.0 743.0 Td (End-to-End Text Assistant Loop: streaming, conversation management, health check) Tj ET
+BT /F1 10 Tf 56.0 726.0 Td (Date: 2026-12-05 | Windows 11, Python 3.11.5 \(.venv\) | Ollama llama3.2:3b) Tj ET
+BT /F1 10 Tf 56.0 709.0 Td (Overall status: COMPLETE) Tj ET
+BT /F2 13 Tf 56.0 678.0 Td (1. Executive summary) Tj ET
+BT /F1 10 Tf 56.0 661.0 Td (Day 7 completes the roadmap item 'end-to-end text assistant loop with persistent memory and) Tj ET
+BT /F1 10 Tf 56.0 647.0 Td (governance checks'. Replies now stream token by token, conversations can be listed, opened, renamed) Tj ET
+BT /F1 10 Tf 56.0 633.0 Td (and deleted through governed session methods, new conversations are titled automatically, and a) Tj ET
+BT /F1 10 Tf 56.0 619.0 Td (read-only doctor command checks the whole installation. 164 automated tests pass \(129 Day 1-6 + 35) Tj ET
+BT /F1 10 Tf 56.0 605.0 Td (Day 7\) and live checks against the real model pass \(Day 7: 10/10, Day 6 re-run: 9/9\).) Tj ET
+BT /F2 13 Tf 56.0 574.0 Td (2. Day 7 objectives \(derived from the roadmap; no separate spec was) Tj ET
+BT /F2 13 Tf 56.0 554.0 Td (supplied\)) Tj ET
+BT /F1 10 Tf 68.0 537.0 Td (- A. Streaming replies - DONE) Tj ET
+BT /F1 10 Tf 68.0 520.0 Td (- B. Conversation management under governance - DONE) Tj ET
+BT /F1 10 Tf 68.0 503.0 Td (- C. Automatic conversation titles - DONE) Tj ET
+BT /F1 10 Tf 68.0 486.0 Td (- D. Read-only health check \(python -m karen --doctor\) - DONE) Tj ET
+BT /F1 10 Tf 68.0 469.0 Td (- E. Tests, live verification, documentation, audit report - DONE) Tj ET
+BT /F1 10 Tf 56.0 452.0 Td (Out of scope by design: cloud providers and the auto/local/cloud router \(Phase 3 per the Day 5) Tj ET
+BT /F1 10 Tf 56.0 438.0 Td (notes\).) Tj ET
+BT /F2 13 Tf 56.0 407.0 Td (3. Architecture changes) Tj ET
+BT /F1 10 Tf 68.0 390.0 Td (- AIProvider.generate_stream\(messages, on_token\) with a default fallback; OllamaProvider streams) Tj ET
+BT /F1 10 Tf 68.0 376.0 Td (  NDJSON from /api/chat.) Tj ET
+BT /F1 10 Tf 68.0 359.0 Td (- OllamaProvider HTTP helper refactored into _call\(path, payload, timeout, reader\): errors while) Tj ET
+BT /F1 10 Tf 68.0 345.0 Td (  connecting or mid-stream map to AIError subclasses.) Tj ET
+BT /F1 10 Tf 68.0 328.0 Td (- AIOrchestrator.run_turn\(on_token=\): chunks stripped of control characters/ANSI escapes; callback) Tj ET
+BT /F1 10 Tf 68.0 314.0 Td (  failures isolated; persistence only after the full reply.) Tj ET
+BT /F1 10 Tf 68.0 297.0 Td (- AssistantSession: process_message\(on_token=\), list_conversations, open_conversation,) Tj ET
+BT /F1 10 Tf 68.0 283.0 Td (  rename_conversation, delete_conversation\(confirmed=\), make_conversation_title,) Tj ET
+BT /F1 10 Tf 68.0 269.0 Td (  ConversationSummary.) Tj ET
+BT /F1 10 Tf 68.0 252.0 Td (- Memory: rename_conversation\(\), count_messages\(\). Governance: memory.rename_conversation) Tj ET
+BT /F1 10 Tf 68.0 238.0 Td (  registered as allowed.) Tj ET
+BT /F1 10 Tf 68.0 221.0 Td (- karen.doctor: read-only checks; karen.__main__ gains --doctor.) Tj ET
+BT /F1 10 Tf 68.0 204.0 Td (- karen.chat refactored into ChatApp with injectable I/O \(fully unit-testable\).) Tj ET
+BT /F1 10 Tf 68.0 187.0 Td (- Prompt: user profile labelled as background, used only when relevant.) Tj ET
+BT /F2 13 Tf 56.0 156.0 Td (4. Files created) Tj ET
+BT /F1 10 Tf 68.0 139.0 Td (- src/karen/doctor.py) Tj ET
+BT /F1 10 Tf 68.0 122.0 Td (- tests/test_day7_assistant_loop.py \(35 tests\)) Tj ET
+BT /F1 10 Tf 68.0 105.0 Td (- tests/manual_day7_live_test.py \(real-model verification\)) Tj ET
+BT /F1 10 Tf 68.0 88.0 Td (- tools/report_pdf.py \(shared stdlib PDF writer\), tools/generate_day7_report.py) Tj ET
+BT /F1 10 Tf 68.0 71.0 Td (- docs/KAREN_Day7_Final_Audit_Report.pdf) Tj ET
+BT /F1 8 Tf 56 30 Td (KAREN Day 7 Final Audit Report - page 1 of 3) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 4492 >>
+stream
+BT /F2 13 Tf 56.0 766.0 Td (5. Files modified) Tj ET
+BT /F1 10 Tf 68.0 749.0 Td (- src/karen/ai/provider.py, ollama.py, orchestrator.py, prompts.py) Tj ET
+BT /F1 10 Tf 68.0 732.0 Td (- src/karen/session.py, src/karen/chat.py, src/karen/__main__.py) Tj ET
+BT /F1 10 Tf 68.0 715.0 Td (- src/karen/memory/conversations.py, memory/__init__.py, governance/permissions.py) Tj ET
+BT /F1 10 Tf 68.0 698.0 Td (- tools/generate_day6_report.py \(now uses tools/report_pdf.py; Day 6 PDF content unchanged\)) Tj ET
+BT /F1 10 Tf 68.0 681.0 Td (- README.md, docs/ARCHITECTURE.md, docs/DAILY_PROGRESS.md, docs/DEVELOPMENT_ROADMAP.md) Tj ET
+BT /F2 13 Tf 56.0 650.0 Td (6. Dependencies) Tj ET
+BT /F1 10 Tf 56.0 633.0 Td (None added. Standard library only. No models downloaded.) Tj ET
+BT /F2 13 Tf 56.0 602.0 Td (7. Automated test results \(Day 7\)) Tj ET
+BT /F1 10 Tf 56.0 585.0 Td (tests/test_day7_assistant_loop.py: 35 passed, 0 failed.) Tj ET
+BT /F1 10 Tf 68.0 568.0 Td (- Ollama streaming against a fake NDJSON server: success/order, non-stream path, error mid-stream,) Tj ET
+BT /F1 10 Tf 68.0 554.0 Td (  missing done, invalid JSON, empty stream, timeout mid-stream, model 404, unreachable \(9\)) Tj ET
+BT /F1 10 Tf 68.0 537.0 Td (- Streaming through session: tokens + persistence, non-stream path, fallback provider,) Tj ET
+BT /F1 10 Tf 68.0 523.0 Td (  ANSI/control stripping, failure mid-stream saves nothing, broken callback keeps the turn \(6\)) Tj ET
+BT /F1 10 Tf 68.0 506.0 Td (- Auto titles \(2\); conversation management + governance + audit privacy \(6\); doctor incl. read-) Tj ET
+BT /F1 10 Tf 68.0 492.0 Td (  only DB, corrupt DB, Ollama down, model missing, secret values hidden, bad config \(6\); ChatApp) Tj ET
+BT /F1 10 Tf 68.0 478.0 Td (  loop incl. delete confirmation and error messages \(6\)) Tj ET
+BT /F2 13 Tf 56.0 447.0 Td (8. Regression test results) Tj ET
+BT /F3 8 Tf 64.0 433.0 Td (test_day1_environment.py        6 passed) Tj ET
+BT /F3 8 Tf 64.0 422.0 Td (test_day2_governance.py         4 passed) Tj ET
+BT /F3 8 Tf 64.0 411.0 Td (test_day2_memory.py             7 passed) Tj ET
+BT /F3 8 Tf 64.0 400.0 Td (test_day3_migrations_prefs.py  22 passed) Tj ET
+BT /F3 8 Tf 64.0 389.0 Td (test_day3_session.py           17 passed) Tj ET
+BT /F3 8 Tf 64.0 378.0 Td (test_day4_audio.py             10 passed) Tj ET
+BT /F3 8 Tf 64.0 367.0 Td (test_day5_ai.py                19 passed) Tj ET
+BT /F3 8 Tf 64.0 356.0 Td (test_day6_orchestration.py     44 passed) Tj ET
+BT /F3 8 Tf 64.0 345.0 Td (test_day7_assistant_loop.py    35 passed) Tj ET
+BT /F3 8 Tf 64.0 334.0 Td (TOTAL pytest                  164 passed, 0 failed \(+11 subtests\)) Tj ET
+BT /F3 8 Tf 64.0 323.0 Td (unittest discover             Ran 164 tests: OK) Tj ET
+BT /F3 8 Tf 64.0 312.0 Td (compileall src tests tools    OK;  import check 30/30 modules) Tj ET
+BT /F2 13 Tf 56.0 280.0 Td (9. Manual verification \(real model\)) Tj ET
+BT /F3 8 Tf 64.0 266.0 Td (USER : My favourite programming language is Python. Say hello in one sentence.) Tj ET
+BT /F3 8 Tf 64.0 255.0 Td (KAREN: Hello, it's great to hear that you're a Python fan - how do you like using it) Tj ET
+BT /F3 8 Tf 64.0 244.0 Td (       for projects and studies so far?   \(27 chunks; first after 13.84 s cold start; 15.86 s total\)) Tj ET
+BT /F3 8 Tf 64.0 233.0 Td (USER : Which programming language did I say is my favourite? ...) Tj ET
+BT /F3 8 Tf 64.0 222.0 Td (KAREN: You mentioned that your favourite programming language is Python.) Tj ET
+BT /F1 10 Tf 56.0 204.0 Td (manual_day7_live_test.py: 10/10 PASS \(multi-chunk stream, stored text = streamed text, auto title,) Tj ET
+BT /F1 10 Tf 56.0 190.0 Td (context, list counts {1:4, 2:2}, rename, unconfirmed delete refused, confirmed delete, integrity ok) Tj ET
+BT /F1 10 Tf 56.0 176.0 Td (/ 0 orphans / 4 messages kept\).) Tj ET
+BT /F1 10 Tf 56.0 159.0 Td (manual_ai_conversation_test.py \(Day 6\) re-run: 9/9 PASS.) Tj ET
+BT /F1 10 Tf 56.0 142.0 Td (Real CLI \(python -m karen.chat, piped input, temp DB\): streamed answers with context, /rename, /new,) Tj ET
+BT /F1 10 Tf 56.0 128.0 Td (/list, /delete 2 + 'yes', /open 1 showed history, exit code 0. The chat log file contained no) Tj ET
+BT /F1 10 Tf 56.0 114.0 Td (message text.) Tj ET
+BT /F1 10 Tf 56.0 97.0 Td (python -m karen --doctor on this laptop: READY, 11/11 OK \(data/karen.db integrity ok, schema v2\).) Tj ET
+BT /F2 13 Tf 56.0 66.0 Td (10. Security and privacy audit) Tj ET
+BT /F1 8 Tf 56 30 Td (KAREN Day 7 Final Audit Report - page 2 of 3) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 2987 >>
+stream
+BT /F1 10 Tf 68.0 772.0 Td (- All new conversation operations go through PermissionPolicy and are audited with ids only) Tj ET
+BT /F1 10 Tf 68.0 758.0 Td (  \(titles/content never audited - tested\).) Tj ET
+BT /F1 10 Tf 68.0 741.0 Td (- Deletion needs explicit confirmation: session API refuses without confirmed=True \(audited) Tj ET
+BT /F1 10 Tf 68.0 727.0 Td (  pending_confirmation\); CLI requires typing 'yes'.) Tj ET
+BT /F1 10 Tf 68.0 710.0 Td (- Streamed model output is untrusted: control characters and ANSI escape sequences removed before) Tj ET
+BT /F1 10 Tf 68.0 696.0 Td (  display; never executed.) Tj ET
+BT /F1 10 Tf 68.0 679.0 Td (- Doctor is read-only: SQLite opened with mode=ro, never creates/migrates the DB; reports names of) Tj ET
+BT /F1 10 Tf 68.0 665.0 Td (  configured API keys, never values \(tested\).) Tj ET
+BT /F1 10 Tf 68.0 648.0 Td (- Failures mid-stream persist nothing; existing atomic save_exchange unchanged.) Tj ET
+BT /F1 10 Tf 68.0 631.0 Td (- No network access except localhost Ollama; no new dependencies.) Tj ET
+BT /F2 13 Tf 56.0 600.0 Td (11. Problems encountered and fixes) Tj ET
+BT /F1 10 Tf 68.0 583.0 Td (- The 3B model kept mentioning the user's studies unprompted -> profile now labelled as background) Tj ET
+BT /F1 10 Tf 68.0 569.0 Td (  to use only when relevant \(verified in a re-run\).) Tj ET
+BT /F1 10 Tf 68.0 552.0 Td (- Shell heredoc escaping corrupted one source line during editing -> fixed; later patches written) Tj ET
+BT /F1 10 Tf 68.0 538.0 Td (  as script files.) Tj ET
+BT /F1 10 Tf 68.0 521.0 Td (- Streaming errors could occur after the HTTP connection opened \(outside the old try block\) ->) Tj ET
+BT /F1 10 Tf 68.0 507.0 Td (  unified _call\(\) maps mid-stream errors too.) Tj ET
+BT /F2 13 Tf 56.0 476.0 Td (12. Remaining limitations) Tj ET
+BT /F1 10 Tf 68.0 459.0 Td (- Displayed streamed text is the raw \(control-stripped\) model output; the stored copy is) Tj ET
+BT /F1 10 Tf 68.0 445.0 Td (  additionally trimmed / label-stripped, so they can differ cosmetically.) Tj ET
+BT /F1 10 Tf 68.0 428.0 Td (- Cold-start latency ~14 s for the first token while Ollama loads the model.) Tj ET
+BT /F1 10 Tf 68.0 411.0 Td (- No cloud providers or router; no semantic memory; char-based context budget.) Tj ET
+BT /F1 10 Tf 68.0 394.0 Td (- Folder is still not a Git repository.) Tj ET
+BT /F2 13 Tf 56.0 363.0 Td (13. Day 8 recommendations) Tj ET
+BT /F1 10 Tf 68.0 346.0 Td (- Start the voice pipeline \(roadmap Days 8-11\): text-to-speech output with a female voice and) Tj ET
+BT /F1 10 Tf 68.0 332.0 Td (  speech-to-text for recorded WAV files, using components already on Windows where possible \(no) Tj ET
+BT /F1 10 Tf 68.0 318.0 Td (  model downloads\).) Tj ET
+BT /F1 10 Tf 68.0 301.0 Td (- Keep microphone use explicit \(push-to-talk with consent\) and route spoken turns through the same) Tj ET
+BT /F1 10 Tf 68.0 287.0 Td (  AssistantSession.) Tj ET
+BT /F1 8 Tf 56 30 Td (KAREN Day 7 Final Audit Report - page 3 of 3) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Title (KAREN Day 7 Final Audit Report) /Producer (tools/report_pdf.py) >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000134 00000 n 
+0000000231 00000 n 
+0000000333 00000 n 
+0000000428 00000 n 
+0000004371 00000 n 
+0000004517 00000 n 
+0000009061 00000 n 
+0000009207 00000 n 
+0000012247 00000 n 
+0000012395 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R /Info 12 0 R >>
+startxref
+12489
+%%EOF

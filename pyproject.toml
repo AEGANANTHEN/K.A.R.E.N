@@ -4,11 +4,26 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "karen"
-version = "0.1.0-dev"
+version = "1.0.0"
 description = "KAREN — Windows 11 hybrid online/offline desktop AI assistant."
 readme = "README.md"
 requires-python = ">=3.11,<3.12"
-dependencies = []
+dependencies = ["sounddevice>=0.5.0"]
+
+[project.optional-dependencies]
+# Accurate offline speech-to-text (Day 8 follow-up). Model files go in models/whisper/.
+whisper = ["faster-whisper>=1.2"]
+# Desktop application and PDF reading (final sprint).
+gui = ["PySide6-Essentials>=6.7", "pypdf>=4.0"]
+# Building KAREN.exe
+build = ["pyinstaller>=6.0"]
+
+[project.scripts]
+karen = "karen.__main__:main"
+karen-chat = "karen.chat:main"
+
+[project.gui-scripts]
+karen-gui = "karen.ui.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

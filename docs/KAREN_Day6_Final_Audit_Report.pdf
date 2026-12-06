@@ -1,0 +1,234 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 4364 >>
+stream
+BT /F2 18 Tf 56.0 760.0 Td (KAREN - Day 6 Final Audit Report) Tj ET
+BT /F1 10 Tf 56.0 743.0 Td (AI Orchestration, Prompt Management & Conversation Intelligence) Tj ET
+BT /F1 10 Tf 56.0 726.0 Td (Date: 2026-12-05 | Platform: Windows 11, Python 3.11.5 \(project .venv\) | Local AI: Ollama,) Tj ET
+BT /F1 10 Tf 56.0 712.0 Td (llama3.2:3b) Tj ET
+BT /F1 10 Tf 56.0 695.0 Td (Overall status: COMPLETE) Tj ET
+BT /F2 13 Tf 56.0 664.0 Td (1. Executive summary) Tj ET
+BT /F1 10 Tf 56.0 647.0 Td (Day 6 adds a dedicated AI orchestration layer on top of the Day 5 Ollama integration. Every AI turn) Tj ET
+BT /F1 10 Tf 56.0 633.0 Td (now flows AssistantSession \(governance\) -> AIOrchestrator -> PromptManager + ContextBuilder ->) Tj ET
+BT /F1 10 Tf 56.0 619.0 Td (OllamaProvider -> atomic persistence -> structured AIResult. Prompts are centralized, history is) Tj ET
+BT /F1 10 Tf 56.0 605.0 Td (bounded/ordered/de-duplicated, failures are classified into stable error kinds and never leave) Tj ET
+BT /F1 10 Tf 56.0 591.0 Td (partial or duplicate rows. All 129 automated tests pass \(85 Day 1-5 regression + 44 new\), and a real) Tj ET
+BT /F1 10 Tf 56.0 577.0 Td (multi-turn conversation with the local model was verified \(9/9 checks\).) Tj ET
+BT /F2 13 Tf 56.0 546.0 Td (2. Day 6 objectives) Tj ET
+BT /F1 10 Tf 68.0 529.0 Td (- A. AI orchestration - DONE \(karen.ai.orchestrator.AIOrchestrator\)) Tj ET
+BT /F1 10 Tf 68.0 512.0 Td (- B. Prompt management - DONE \(karen.ai.prompts.PromptManager, PromptTemplates\)) Tj ET
+BT /F1 10 Tf 68.0 495.0 Td (- C. Conversation context management - DONE \(karen.ai.context.ContextBuilder\)) Tj ET
+BT /F1 10 Tf 68.0 478.0 Td (- D. Structured AI responses - DONE \(karen.ai.models.AIResult, ResponseContext.ai_result\)) Tj ET
+BT /F1 10 Tf 68.0 461.0 Td (- E. Error handling and reliability - DONE \(AIErrorKind, atomic save_exchange\)) Tj ET
+BT /F1 10 Tf 68.0 444.0 Td (- F. Configuration - DONE \(ConversationConfig + .env.example\)) Tj ET
+BT /F2 13 Tf 56.0 413.0 Td (3. Architecture changes) Tj ET
+BT /F3 8 Tf 64.0 399.0 Td (karen.chat -> AssistantSession.process_message   [PermissionPolicy + AuditLogger]) Tj ET
+BT /F3 8 Tf 64.0 388.0 Td (              -> AIOrchestrator.run_turn) Tj ET
+BT /F3 8 Tf 64.0 377.0 Td (                   |- PromptManager.prepare_user_message / system_prompt) Tj ET
+BT /F3 8 Tf 64.0 366.0 Td (                   |- ConversationMemory.get_conversation_history\(limit\)) Tj ET
+BT /F3 8 Tf 64.0 355.0 Td (                   |- ContextBuilder.build \(order, dedupe, count + char limits\)) Tj ET
+BT /F3 8 Tf 64.0 344.0 Td (                   |- AIProvider.generate \(OllamaProvider, localhost\)) Tj ET
+BT /F3 8 Tf 64.0 333.0 Td (                   |- process_response \(clean, strip label, bound length\)) Tj ET
+BT /F3 8 Tf 64.0 322.0 Td (                   '- ConversationMemory.save_exchange \(one transaction\)) Tj ET
+BT /F3 8 Tf 64.0 311.0 Td (              <- AIResult  -> ResponseContext.ai_result / SessionError.result) Tj ET
+BT /F1 10 Tf 68.0 293.0 Td (- Governance stays in AssistantSession; the new ai.generate permission is evaluated and audited) Tj ET
+BT /F1 10 Tf 68.0 279.0 Td (  every turn.) Tj ET
+BT /F1 10 Tf 68.0 262.0 Td (- The model is called before anything is saved; user + assistant messages are written together or) Tj ET
+BT /F1 10 Tf 68.0 248.0 Td (  not at all.) Tj ET
+BT /F1 10 Tf 68.0 231.0 Td (- A conversation created only for a failed turn is removed \(Day 5 behaviour preserved\).) Tj ET
+BT /F1 10 Tf 68.0 214.0 Td (- Without an AI provider the Day 3 code path is unchanged.) Tj ET
+BT /F1 10 Tf 68.0 197.0 Td (- Public APIs preserved: build_system_prompt\(\), ResponseContext fields, SessionError,) Tj ET
+BT /F1 10 Tf 68.0 183.0 Td (  AssistantSession.create\(\).) Tj ET
+BT /F2 13 Tf 56.0 152.0 Td (4. Files created) Tj ET
+BT /F1 10 Tf 68.0 135.0 Td (- src/karen/ai/orchestrator.py - AIOrchestrator) Tj ET
+BT /F1 10 Tf 68.0 118.0 Td (- src/karen/ai/context.py - ContextBuilder, ContextWindow) Tj ET
+BT /F1 10 Tf 68.0 101.0 Td (- src/karen/ai/models.py - AIResult, AIErrorKind, USER_FACING_ERRORS) Tj ET
+BT /F1 10 Tf 68.0 84.0 Td (- tests/test_day6_orchestration.py - 44 automated tests) Tj ET
+BT /F1 10 Tf 68.0 67.0 Td (- tests/manual_ai_conversation_test.py - real local-model verification script) Tj ET
+BT /F1 8 Tf 56 30 Td (KAREN Day 6 Final Audit Report - page 1 of 4) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 4375 >>
+stream
+BT /F1 10 Tf 68.0 772.0 Td (- tools/generate_day6_report.py - this report generator \(stdlib only\)) Tj ET
+BT /F1 10 Tf 68.0 755.0 Td (- docs/KAREN_Day6_Final_Audit_Report.pdf - this report) Tj ET
+BT /F2 13 Tf 56.0 724.0 Td (5. Files modified) Tj ET
+BT /F1 10 Tf 68.0 707.0 Td (- src/karen/config.py - ConversationConfig + 6 KAREN_* settings, validation) Tj ET
+BT /F1 10 Tf 68.0 690.0 Td (- src/karen/ai/prompts.py - PromptManager, PromptTemplates, clean_text; build_system_prompt kept) Tj ET
+BT /F1 10 Tf 68.0 673.0 Td (- src/karen/ai/errors.py, ollama.py - AIEmptyResponseError for blank model replies) Tj ET
+BT /F1 10 Tf 68.0 656.0 Td (- src/karen/ai/__init__.py - exports new Day 6 symbols) Tj ET
+BT /F1 10 Tf 68.0 639.0 Td (- src/karen/memory/conversations.py, memory/__init__.py - save_exchange\(\) \(atomic\)) Tj ET
+BT /F1 10 Tf 68.0 622.0 Td (- src/karen/governance/permissions.py - \('ai','generate'\) registered as allowed) Tj ET
+BT /F1 10 Tf 68.0 605.0 Td (- src/karen/session.py - delegates to orchestrator; ai_result; SessionError.result; config history) Tj ET
+BT /F1 10 Tf 68.0 591.0 Td (  limit) Tj ET
+BT /F1 10 Tf 68.0 574.0 Td (- src/karen/chat.py - --conversation, /history, /id, /help, installed-model hint, quiet console) Tj ET
+BT /F1 10 Tf 68.0 557.0 Td (- .env.example - Day 6 settings; .env - KAREN_OLLAMA_MODEL=llama3.2:3b \(no secrets\)) Tj ET
+BT /F1 10 Tf 68.0 540.0 Td (- README.md, docs/ARCHITECTURE.md, docs/DAILY_PROGRESS.md, docs/DEVELOPMENT_ROADMAP.md) Tj ET
+BT /F2 13 Tf 56.0 509.0 Td (6. Dependencies) Tj ET
+BT /F1 10 Tf 56.0 492.0 Td (No new dependencies. Everything uses the Python 3.11 standard library \(urllib, sqlite3,) Tj ET
+BT /F1 10 Tf 56.0 478.0 Td (string.Template, unicodedata\). Installed packages in .venv unchanged \(sounddevice 0.5.6, cffi,) Tj ET
+BT /F1 10 Tf 56.0 464.0 Td (pycparser, pytest 9.2.0\). No models downloaded; llama3.2:3b was already installed.) Tj ET
+BT /F2 13 Tf 56.0 433.0 Td (7. Automated test results \(Day 6\)) Tj ET
+BT /F1 10 Tf 56.0 416.0 Td (Command: .venv\\Scripts\\python.exe -m pytest -v   ->   tests/test_day6_orchestration.py: 44 passed, 0) Tj ET
+BT /F1 10 Tf 56.0 402.0 Td (failed.) Tj ET
+BT /F1 10 Tf 68.0 385.0 Td (- Prompt construction / system prompt consistency / templates / no secrets in prompt: 7 tests) Tj ET
+BT /F1 10 Tf 68.0 368.0 Td (- Context: empty, chronological order, count limit, char budget, no leading assistant turn,) Tj ET
+BT /F1 10 Tf 68.0 354.0 Td (  duplicates, long conversations, config: 8 tests) Tj ET
+BT /F1 10 Tf 68.0 337.0 Td (- Orchestrator: success + persistence, context passing, history limit, empty message, empty AI) Tj ET
+BT /F1 10 Tf 68.0 323.0 Td (  reply, connection failure \(fake + real OllamaProvider on closed port\), timeout, model) Tj ET
+BT /F1 10 Tf 68.0 309.0 Td (  unavailable, unexpected errors, no detail leakage, persistence failure, atomic save, retry) Tj ET
+BT /F1 10 Tf 68.0 295.0 Td (  without duplicates, reply post-processing, logs without content, reply never executed: 19 tests) Tj ET
+BT /F1 10 Tf 68.0 278.0 Td (- AssistantSession integration, governance & audit, configurable limit, Day 3 path, close/reopen:) Tj ET
+BT /F1 10 Tf 68.0 264.0 Td (  10 tests) Tj ET
+BT /F2 13 Tf 56.0 233.0 Td (8. Regression test results) Tj ET
+BT /F3 8 Tf 64.0 219.0 Td (test_day1_environment.py        6 passed) Tj ET
+BT /F3 8 Tf 64.0 208.0 Td (test_day2_governance.py         4 passed) Tj ET
+BT /F3 8 Tf 64.0 197.0 Td (test_day2_memory.py             7 passed) Tj ET
+BT /F3 8 Tf 64.0 186.0 Td (test_day3_migrations_prefs.py  22 passed) Tj ET
+BT /F3 8 Tf 64.0 175.0 Td (test_day3_session.py           17 passed) Tj ET
+BT /F3 8 Tf 64.0 164.0 Td (test_day4_audio.py             10 passed) Tj ET
+BT /F3 8 Tf 64.0 153.0 Td (test_day5_ai.py                19 passed) Tj ET
+BT /F3 8 Tf 64.0 142.0 Td (test_day6_orchestration.py     44 passed) Tj ET
+BT /F3 8 Tf 64.0 131.0 Td (TOTAL \(pytest\)                129 passed, 0 failed, 0 skipped \(+11 subtests\)) Tj ET
+BT /F3 8 Tf 64.0 120.0 Td (python -m unittest discover    Ran 129 tests: OK) Tj ET
+BT /F3 8 Tf 64.0 109.0 Td (python -m compileall src tests tools: OK) Tj ET
+BT /F3 8 Tf 64.0 98.0 Td (Import check: 29/29 karen modules import) Tj ET
+BT /F1 10 Tf 56.0 80.0 Td (Baseline before Day 6 changes: 85 passed \(Day 1-5\).) Tj ET
+BT /F1 8 Tf 56 30 Td (KAREN Day 6 Final Audit Report - page 2 of 4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 4844 >>
+stream
+BT /F2 13 Tf 56.0 766.0 Td (9. Manual verification results \(real local model, not simulated\)) Tj ET
+BT /F1 10 Tf 56.0 749.0 Td (Script: tests/manual_ai_conversation_test.py \(isolated temporary SQLite DB\). Model: llama3.2:3b.) Tj ET
+BT /F3 8 Tf 64.0 735.0 Td (USER : Hello KAREN!) Tj ET
+BT /F3 8 Tf 64.0 724.0 Td (KAREN: Hello! It's nice to meet you. How can I assist you today?   \(16.1 s, cold start\)) Tj ET
+BT /F3 8 Tf 64.0 713.0 Td (USER : What did I just ask you?) Tj ET
+BT /F3 8 Tf 64.0 702.0 Td (KAREN: You just greeted me, that's it. You didn't ask me anything specific.) Tj ET
+BT /F3 8 Tf 64.0 691.0 Td (       How can I help you now?                                       \(4.3 s, context_messages=2\)) Tj ET
+BT /F3 8 Tf 64.0 680.0 Td (Context sent for turn 2: system, user 'Hello KAREN!', assistant reply, user question) Tj ET
+BT /F3 8 Tf 64.0 669.0 Td (\(session closed and reopened\)) Tj ET
+BT /F3 8 Tf 64.0 658.0 Td (USER : Thanks! Please answer in one short sentence: what is your name?) Tj ET
+BT /F3 8 Tf 64.0 647.0 Td (KAREN: I'm KAREN, your personal AI assistant.) Tj ET
+BT /F1 10 Tf 56.0 629.0 Td (Checks: 9/9 PASS - same conversation id; correct turn-2 prompt order; reply uses earlier context; 6) Tj ET
+BT /F1 10 Tf 56.0 615.0 Td (messages stored in chronological order; stored user text exact; reopened session received prior) Tj ET
+BT /F1 10 Tf 56.0 601.0 Td (context; name correct; SQLite integrity_check = ok; no foreign-key violations.) Tj ET
+BT /F1 10 Tf 56.0 584.0 Td (Interactive CLI \(python -m karen.chat, piped input, temp DB\): two turns answered with context,) Tj ET
+BT /F1 10 Tf 56.0 570.0 Td (/history listed 4 stored messages, /id = 1, clean exit code 0. With the uninstalled default model it) Tj ET
+BT /F1 10 Tf 56.0 556.0 Td (exits with code 1 and suggests KAREN_OLLAMA_MODEL=llama3.2:3b.) Tj ET
+BT /F2 13 Tf 56.0 525.0 Td (10. Security and privacy audit) Tj ET
+BT /F1 10 Tf 68.0 508.0 Td (- AssistantSession remains the only entry point; PermissionPolicy and AuditLogger unchanged in) Tj ET
+BT /F1 10 Tf 68.0 494.0 Td (  behaviour; ai.generate is audited.) Tj ET
+BT /F1 10 Tf 68.0 477.0 Td (- Model replies are untrusted text: cleaned, length-bounded and stored only; nothing parses or) Tj ET
+BT /F1 10 Tf 68.0 463.0 Td (  executes them. automation.* stays pending_confirmation.) Tj ET
+BT /F1 10 Tf 68.0 446.0 Td (- User text is sent only as a 'user' chat message, never interpolated into the system prompt;) Tj ET
+BT /F1 10 Tf 68.0 432.0 Td (  prompt includes rules against instruction override and secret disclosure.) Tj ET
+BT /F1 10 Tf 68.0 415.0 Td (- System prompt contains no API keys, URLs or paths \(tested\). Control characters stripped from) Tj ET
+BT /F1 10 Tf 68.0 401.0 Td (  input and output.) Tj ET
+BT /F1 10 Tf 68.0 384.0 Td (- Audit trail and orchestrator logs contain ids, counts and error kinds only - no message content) Tj ET
+BT /F1 10 Tf 68.0 370.0 Td (  \(tested\).) Tj ET
+BT /F1 10 Tf 68.0 353.0 Td (- User-facing error messages are fixed strings - no exception text, hostnames or credentials) Tj ET
+BT /F1 10 Tf 68.0 339.0 Td (  \(tested\).) Tj ET
+BT /F1 10 Tf 68.0 322.0 Td (- Ollama is reached on localhost only; the existing non-local URL warning is preserved. No data) Tj ET
+BT /F1 10 Tf 68.0 308.0 Td (  sent to external services.) Tj ET
+BT /F1 10 Tf 68.0 291.0 Td (- Failures never create partial/duplicate rows \(atomic save_exchange; new empty conversation) Tj ET
+BT /F1 10 Tf 68.0 277.0 Td (  removed\).) Tj ET
+BT /F1 10 Tf 68.0 260.0 Td (- .env contains no secrets \(only the local model name\) and remains git-ignored.) Tj ET
+BT /F2 13 Tf 56.0 229.0 Td (11. Problems encountered and fixes) Tj ET
+BT /F1 10 Tf 68.0 212.0 Td (- .env was empty, so KAREN defaulted to llama3.1:8b, which is not installed -> set) Tj ET
+BT /F1 10 Tf 68.0 198.0 Td (  KAREN_OLLAMA_MODEL=llama3.2:3b in .env; chat now lists installed models when the configured one) Tj ET
+BT /F1 10 Tf 68.0 184.0 Td (  is missing.) Tj ET
+BT /F1 10 Tf 68.0 167.0 Td (- Day 5 had been tested only in a Linux sandbox and live inference was 'pending' -> verified on) Tj ET
+BT /F1 10 Tf 68.0 153.0 Td (  this Windows machine during Day 6.) Tj ET
+BT /F1 10 Tf 68.0 136.0 Td (- On Windows, a refused localhost connection takes ~2 s, so a 2 s test timeout surfaced as) Tj ET
+BT /F1 10 Tf 68.0 122.0 Td (  'timeout' -> test uses 5 s like Day 5.) Tj ET
+BT /F1 10 Tf 68.0 105.0 Td (- Empty model replies were indistinguishable from other response errors -> added) Tj ET
+BT /F1 10 Tf 68.0 91.0 Td (  AIEmptyResponseError \(subclass, backward compatible\).) Tj ET
+BT /F1 10 Tf 68.0 74.0 Td (- Two separate save_message calls could leave a half-saved turn on a DB error -> added atomic) Tj ET
+BT /F1 10 Tf 68.0 60.0 Td (  save_exchange\(\).) Tj ET
+BT /F1 8 Tf 56 30 Td (KAREN Day 6 Final Audit Report - page 3 of 4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 2381 >>
+stream
+BT /F1 10 Tf 68.0 772.0 Td (- A shell-escaping slip briefly broke the new test file during editing -> fixed and re-run.) Tj ET
+BT /F2 13 Tf 56.0 741.0 Td (12. Remaining limitations) Tj ET
+BT /F1 10 Tf 68.0 724.0 Td (- Context budget is character-based, not token-based.) Tj ET
+BT /F1 10 Tf 68.0 707.0 Td (- Duplicate prevention covers context de-duplication and atomic retry; there is no cross-request) Tj ET
+BT /F1 10 Tf 68.0 693.0 Td (  idempotency key, so a user deliberately sending the same text twice stores it twice \(intended\).) Tj ET
+BT /F1 10 Tf 68.0 676.0 Td (- No streaming responses; first reply after model load can take ~15 s on this laptop.) Tj ET
+BT /F1 10 Tf 68.0 659.0 Td (- llama3.2:3b is a small model; answer quality and instruction following are limited.) Tj ET
+BT /F1 10 Tf 68.0 642.0 Td (- Cloud providers and the auto/local/cloud router are not implemented \(ai_mode is informational\).) Tj ET
+BT /F1 10 Tf 68.0 625.0 Td (- No semantic long-term memory; no conversation summarisation for very long chats \(older turns are) Tj ET
+BT /F1 10 Tf 68.0 611.0 Td (  simply dropped\).) Tj ET
+BT /F1 10 Tf 68.0 594.0 Td (- Built-in config default model is still llama3.1:8b \(overridden via .env\).) Tj ET
+BT /F1 10 Tf 68.0 577.0 Td (- Folder is not a Git repository, so no Git status/diff could be recorded.) Tj ET
+BT /F2 13 Tf 56.0 546.0 Td (13. Day 7 recommendations) Tj ET
+BT /F1 10 Tf 68.0 529.0 Td (- Implement the hybrid router \(auto/local/cloud\) with an explicit opt-in before any cloud call and) Tj ET
+BT /F1 10 Tf 68.0 515.0 Td (  redaction of secrets in outbound prompts.) Tj ET
+BT /F1 10 Tf 68.0 498.0 Td (- Add streaming output to the terminal chat to hide model latency.) Tj ET
+BT /F1 10 Tf 68.0 481.0 Td (- Add conversation management to the CLI: list/rename/delete conversations \(delete via governed) Tj ET
+BT /F1 10 Tf 68.0 467.0 Td (  memory.delete_conversation\).) Tj ET
+BT /F1 10 Tf 68.0 450.0 Td (- Token-aware context budgeting and optional rolling summaries of older history.) Tj ET
+BT /F1 10 Tf 68.0 433.0 Td (- Health/startup check command \(python -m karen --doctor\) covering Ollama, model, DB integrity and) Tj ET
+BT /F1 10 Tf 68.0 419.0 Td (  config.) Tj ET
+BT /F1 10 Tf 68.0 402.0 Td (- Initialise a Git repository and commit Days 1-6 once reviewed.) Tj ET
+BT /F1 8 Tf 56 30 Td (KAREN Day 6 Final Audit Report - page 4 of 4) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Title (KAREN Day 6 Final Audit Report) /Producer (tools/report_pdf.py) >>
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000141 00000 n 
+0000000238 00000 n 
+0000000340 00000 n 
+0000000435 00000 n 
+0000004851 00000 n 
+0000004997 00000 n 
+0000009424 00000 n 
+0000009570 00000 n 
+0000014467 00000 n 
+0000014615 00000 n 
+0000017049 00000 n 
+0000017197 00000 n 
+trailer
+<< /Size 15 /Root 1 0 R /Info 14 0 R >>
+startxref
+17291
+%%EOF

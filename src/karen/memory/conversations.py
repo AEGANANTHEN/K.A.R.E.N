@@ -179,6 +179,45 @@ def save_message(
     )
 
 
+def save_exchange(
+    db: DatabaseManager,
+    conversation_id: int,
+    user_content: str,
+    assistant_content: str,
+) -> tuple[Message, Message]:
+    """Persist a user message and the assistant reply in ONE transaction (Day 6).
+
+    Either both rows are written or neither is, so a failure can never leave a
+    half-saved turn behind, and retrying a failed turn never creates duplicates.
+    """
+    cid = _validate_conversation_id(conversation_id)
+    user_text = _validate_content(user_content)
+    reply_text = _validate_content(assistant_content)
+    now = _utc_now_iso()
+    db.ensure_initialized()
+
+    with db.session() as conn:
+        existing = conn.execute("SELECT id FROM conversations WHERE id = ?", (cid,)).fetchone()
+        if existing is None:
+            raise ConversationNotFoundError(f"Conversation {cid} does not exist")
+        ids: list[int] = []
+        for role, content in (("user", user_text), ("assistant", reply_text)):
+            cursor = conn.execute(
+                """
+                INSERT INTO messages (conversation_id, role, content, created_at)
+                VALUES (?, ?, ?, ?)
+                """,
+                (cid, role, content, now),
+            )
+            ids.append(int(cursor.lastrowid))
+        conn.execute("UPDATE conversations SET updated_at = ? WHERE id = ?", (now, cid))
+
+    return (
+        Message(id=ids[0], conversation_id=cid, role="user", content=user_text, created_at=now),
+        Message(id=ids[1], conversation_id=cid, role="assistant", content=reply_text, created_at=now),
+    )
+
+
 def get_conversation_history(
     db: DatabaseManager,
     conversation_id: int,
@@ -267,6 +306,43 @@ def get_recent_conversations(
     ]
 
 
+def rename_conversation(db: DatabaseManager, conversation_id: int, title: str) -> Conversation:
+    """Rename an existing conversation (Day 7). Raises ConversationNotFoundError."""
+    cid = _validate_conversation_id(conversation_id)
+    normalized_title = _normalize_title(title)
+    now = _utc_now_iso()
+    db.ensure_initialized()
+
+    with db.session() as conn:
+        cursor = conn.execute(
+            "UPDATE conversations SET title = ?, updated_at = ? WHERE id = ?",
+            (normalized_title, now, cid),
+        )
+        if cursor.rowcount == 0:
+            raise ConversationNotFoundError(f"Conversation {cid} does not exist")
+        row = conn.execute(
+            "SELECT id, title, created_at, updated_at FROM conversations WHERE id = ?", (cid,)
+        ).fetchone()
+
+    return Conversation(
+        id=int(row["id"]),
+        title=str(row["title"]),
+        created_at=str(row["created_at"]),
+        updated_at=str(row["updated_at"]),
+    )
+
+
+def count_messages(db: DatabaseManager, conversation_id: int) -> int:
+    """Return the number of stored messages in a conversation (Day 7)."""
+    cid = _validate_conversation_id(conversation_id)
+    db.ensure_initialized()
+    with db.session() as conn:
+        row = conn.execute(
+            "SELECT COUNT(*) AS n FROM messages WHERE conversation_id = ?", (cid,)
+        ).fetchone()
+    return int(row["n"])
+
+
 def delete_conversation(db: DatabaseManager, conversation_id: int) -> bool:
     """Delete a conversation and its messages. Returns True if a row was removed."""
     cid = _validate_conversation_id(conversation_id)
@@ -300,6 +376,11 @@ class ConversationMemory:
     def save_message(self, conversation_id: int, role: str, content: str) -> Message:
         return save_message(self._db, conversation_id, role, content)
 
+    def save_exchange(
+        self, conversation_id: int, user_content: str, assistant_content: str
+    ) -> tuple[Message, Message]:
+        return save_exchange(self._db, conversation_id, user_content, assistant_content)
+
     def get_conversation_history(
         self,
         conversation_id: int,
@@ -313,3 +394,9 @@ class ConversationMemory:
 
     def delete_conversation(self, conversation_id: int) -> bool:
         return delete_conversation(self._db, conversation_id)
+
+    def rename_conversation(self, conversation_id: int, title: str) -> Conversation:
+        return rename_conversation(self._db, conversation_id, title)
+
+    def count_messages(self, conversation_id: int) -> int:
+        return count_messages(self._db, conversation_id)

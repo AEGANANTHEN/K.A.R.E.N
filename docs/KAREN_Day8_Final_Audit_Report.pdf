@@ -1,0 +1,227 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 4199 >>
+stream
+BT /F2 18 Tf 56.0 760.0 Td (KAREN - Day 8 Final Audit Report) Tj ET
+BT /F1 10 Tf 56.0 743.0 Td (Offline Voice: female text-to-speech, speech-to-text and governed push-to-talk) Tj ET
+BT /F1 10 Tf 56.0 726.0 Td (Date: 2026-12-05 | Windows 11, Python 3.11.5 \(.venv\) | Ollama llama3.2:3b | Microsoft Zira \(TTS\),) Tj ET
+BT /F1 10 Tf 56.0 712.0 Td (Windows en-US dictation \(STT\)) Tj ET
+BT /F1 10 Tf 56.0 695.0 Td (Overall status: COMPLETE \(live microphone/speaker test left for the user - see section 9\)) Tj ET
+BT /F2 13 Tf 56.0 664.0 Td (1. Executive summary) Tj ET
+BT /F1 10 Tf 56.0 647.0 Td (KAREN can now speak with a female voice and understand speech, fully offline, using engines already) Tj ET
+BT /F1 10 Tf 56.0 633.0 Td (built into Windows - no models or packages were downloaded. A governed voice pipeline records only) Tj ET
+BT /F1 10 Tf 56.0 619.0 Td (after explicit push-to-talk consent, transcribes, shows what it heard for confirmation, sends the) Tj ET
+BT /F1 10 Tf 56.0 605.0 Td (text through the existing AssistantSession, and speaks the reply. 199 automated tests pass \(164 Day) Tj ET
+BT /F1 10 Tf 56.0 591.0 Td (1-7 + 35 Day 8, including two tests that run the real Windows engines\), and a real voice chain test) Tj ET
+BT /F1 10 Tf 56.0 577.0 Td (passed 9/9.) Tj ET
+BT /F2 13 Tf 56.0 546.0 Td (2. Day 8 objectives \(from roadmap Days 8-11; no separate spec supplied\)) Tj ET
+BT /F1 10 Tf 68.0 529.0 Td (- Female TTS voice output - DONE \(WindowsTTS, Microsoft Zira Desktop auto-selected from) Tj ET
+BT /F1 10 Tf 68.0 515.0 Td (  preferred_voice=female\)) Tj ET
+BT /F1 10 Tf 68.0 498.0 Td (- Speech-to-text - DONE \(WindowsSTT, offline dictation; pluggable STTEngine\)) Tj ET
+BT /F1 10 Tf 68.0 481.0 Td (- Manual push-to-talk activation - DONE \(/voice in chat, explicit consent\)) Tj ET
+BT /F1 10 Tf 68.0 464.0 Td (- Governance, privacy, configuration, doctor checks, tests, docs - DONE) Tj ET
+BT /F1 10 Tf 68.0 447.0 Td (- 'Hey KAREN' wake word - NOT STARTED \(planned for later voice days\)) Tj ET
+BT /F2 13 Tf 56.0 416.0 Td (3. Architecture changes) Tj ET
+BT /F3 8 Tf 64.0 402.0 Td (/voice -> Enter \(consent\) -> AudioRecorder.record           [voice.record_audio]) Tj ET
+BT /F3 8 Tf 64.0 391.0 Td (       -> WindowsSTT.transcribe\(wav\), wav deleted         [voice.transcribe]) Tj ET
+BT /F3 8 Tf 64.0 380.0 Td (       -> 'Heard: ...' -> user confirms) Tj ET
+BT /F3 8 Tf 64.0 369.0 Td (       -> AssistantSession.process_message \(unchanged\)    [memory.*, ai.generate]) Tj ET
+BT /F3 8 Tf 64.0 358.0 Td (       -> WindowsTTS.speak\(reply\)                         [voice.speak]) Tj ET
+BT /F1 10 Tf 68.0 340.0 Td (- voice/_powershell.py: constant scripts via -EncodedCommand; all data as base64 JSON over stdin;) Tj ET
+BT /F1 10 Tf 68.0 326.0 Td (  results as base64 JSON.) Tj ET
+BT /F1 10 Tf 68.0 309.0 Td (- voice/tts.py, voice/stt.py: engine ABCs + Windows System.Speech implementations;) Tj ET
+BT /F1 10 Tf 68.0 295.0 Td (  prepare_speech_text sanitizes replies before speaking.) Tj ET
+BT /F1 10 Tf 68.0 278.0 Td (- voice/pipeline.py: VoicePipeline \(listen/speak/run_turn\) with permission checks, audit and) Tj ET
+BT /F1 10 Tf 68.0 264.0 Td (  recording cleanup.) Tj ET
+BT /F1 10 Tf 68.0 247.0 Td (- config.SpeechConfig; permissions voice.record_audio / voice.transcribe / voice.speak; chat) Tj ET
+BT /F1 10 Tf 68.0 233.0 Td (  /voice /speak /voices --speak; doctor speech checks.) Tj ET
+BT /F2 13 Tf 56.0 202.0 Td (4. Files created) Tj ET
+BT /F1 10 Tf 68.0 185.0 Td (- src/karen/voice/_powershell.py, tts.py, stt.py, pipeline.py) Tj ET
+BT /F1 10 Tf 68.0 168.0 Td (- tests/test_day8_voice.py \(35 tests\), tests/manual_day8_voice_test.py) Tj ET
+BT /F1 10 Tf 68.0 151.0 Td (- tools/generate_day8_report.py, docs/KAREN_Day8_Final_Audit_Report.pdf) Tj ET
+BT /F2 13 Tf 56.0 120.0 Td (5. Files modified) Tj ET
+BT /F1 10 Tf 68.0 103.0 Td (- src/karen/config.py \(SpeechConfig\), src/karen/governance/permissions.py,) Tj ET
+BT /F1 10 Tf 68.0 89.0 Td (  src/karen/voice/__init__.py) Tj ET
+BT /F1 10 Tf 68.0 72.0 Td (- src/karen/chat.py \(voice commands\), src/karen/doctor.py \(speech checks\)) Tj ET
+BT /F1 8 Tf 56 30 Td (KAREN Day 8 Final Audit Report - page 1 of 4) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 4653 >>
+stream
+BT /F1 10 Tf 68.0 772.0 Td (- .env.example, README.md, docs/ARCHITECTURE.md, docs/DAILY_PROGRESS.md,) Tj ET
+BT /F1 10 Tf 68.0 758.0 Td (  docs/DEVELOPMENT_ROADMAP.md) Tj ET
+BT /F2 13 Tf 56.0 727.0 Td (6. Dependencies) Tj ET
+BT /F1 10 Tf 56.0 710.0 Td (None added. Uses Windows PowerShell 5.1 + .NET System.Speech \(part of Windows\) and the existing) Tj ET
+BT /F1 10 Tf 56.0 696.0 Td (sounddevice recorder. Installed voices found: Microsoft David Desktop \(male\), Microsoft Zira Desktop) Tj ET
+BT /F1 10 Tf 56.0 682.0 Td (\(female\). Recognizer: MS-1033-80-DESK \(en-US\). No models downloaded.) Tj ET
+BT /F2 13 Tf 56.0 651.0 Td (7. Automated test results \(Day 8\)) Tj ET
+BT /F1 10 Tf 56.0 634.0 Td (tests/test_day8_voice.py: 35 passed \(+3 subtests\), 0 failed, 0 skipped.) Tj ET
+BT /F1 10 Tf 68.0 617.0 Td (- Speech text preparation and SpeechConfig validation \(3\)) Tj ET
+BT /F1 10 Tf 68.0 600.0 Td (- PowerShell runner: output decoding, injection safety \(data only on stdin, never in argv/script\),) Tj ET
+BT /F1 10 Tf 68.0 586.0 Td (  timeout/exit/launch errors \(3\)) Tj ET
+BT /F1 10 Tf 68.0 569.0 Td (- WindowsTTS with fake runner: female/male/explicit voice selection, fallbacks, payload safety,) Tj ET
+BT /F1 10 Tf 68.0 555.0 Td (  errors \(6\)) Tj ET
+BT /F1 10 Tf 68.0 538.0 Td (- WindowsSTT with fake runner: transcription, confidence, no speech, invalid WAV rejected first,) Tj ET
+BT /F1 10 Tf 68.0 524.0 Td (  availability \(4\)) Tj ET
+BT /F1 10 Tf 68.0 507.0 Td (- VoicePipeline: full turn, consent required, keep/delete recordings, no-speech/STT failures,) Tj ET
+BT /F1 10 Tf 68.0 493.0 Td (  recorder failure, TTS failure keeps turn, declined confirmation, governance + audit privacy \(9\)) Tj ET
+BT /F1 10 Tf 68.0 476.0 Td (- Chat voice commands \(5\); doctor speech checks \(3\)) Tj ET
+BT /F1 10 Tf 68.0 459.0 Td (- REAL Windows engines: Zira -> 16 kHz WAV -> recognizer finds 'joke' and 'computer'; 1 s of) Tj ET
+BT /F1 10 Tf 68.0 445.0 Td (  silence -> NoSpeechDetectedError \(2\)) Tj ET
+BT /F2 13 Tf 56.0 414.0 Td (8. Regression test results) Tj ET
+BT /F3 8 Tf 64.0 400.0 Td (test_day1_environment.py        6 passed) Tj ET
+BT /F3 8 Tf 64.0 389.0 Td (test_day2_governance.py         4 passed) Tj ET
+BT /F3 8 Tf 64.0 378.0 Td (test_day2_memory.py             7 passed) Tj ET
+BT /F3 8 Tf 64.0 367.0 Td (test_day3_migrations_prefs.py  22 passed) Tj ET
+BT /F3 8 Tf 64.0 356.0 Td (test_day3_session.py           17 passed) Tj ET
+BT /F3 8 Tf 64.0 345.0 Td (test_day4_audio.py             10 passed) Tj ET
+BT /F3 8 Tf 64.0 334.0 Td (test_day5_ai.py                19 passed) Tj ET
+BT /F3 8 Tf 64.0 323.0 Td (test_day6_orchestration.py     44 passed) Tj ET
+BT /F3 8 Tf 64.0 312.0 Td (test_day7_assistant_loop.py    35 passed) Tj ET
+BT /F3 8 Tf 64.0 301.0 Td (test_day8_voice.py             35 passed) Tj ET
+BT /F3 8 Tf 64.0 290.0 Td (TOTAL pytest                  199 passed, 0 failed, 0 skipped \(+14 subtests\)) Tj ET
+BT /F3 8 Tf 64.0 279.0 Td (unittest discover             Ran 199 tests: OK) Tj ET
+BT /F3 8 Tf 64.0 268.0 Td (compileall OK; import check 34/34 modules) Tj ET
+BT /F2 13 Tf 56.0 236.0 Td (9. Manual verification) Tj ET
+BT /F1 10 Tf 56.0 219.0 Td (tests/manual_day8_voice_test.py \(default mode: question spoken by Zira into a WAV standing in for) Tj ET
+BT /F1 10 Tf 56.0 205.0 Td (the microphone; real STT, real LLM, real TTS to WAV; temp DB\):) Tj ET
+BT /F3 8 Tf 64.0 191.0 Td (SPOKEN : Hello Karen. Can you tell me a fun fact about computers?) Tj ET
+BT /F3 8 Tf 64.0 180.0 Td (HEARD  : Hello care and and you tell me a fun fact about computers  \(conf 0.67, STT 2.0 s\)) Tj ET
+BT /F3 8 Tf 64.0 169.0 Td (KAREN  : ...the first computer bug was an actual insect ... Harvard Mark II ... 1947 ...  \(LLM 19.0 s\)) Tj ET
+BT /F3 8 Tf 64.0 158.0 Td (SPEECH : 25.3 s of reply audio synthesized \(TTS 1.0 s\)) Tj ET
+BT /F3 8 Tf 64.0 147.0 Td (SPOKEN : What did I just ask you about?) Tj ET
+BT /F3 8 Tf 64.0 136.0 Td (HEARD  : What did I just ask you about   \(conf 0.54, STT 1.9 s\)) Tj ET
+BT /F3 8 Tf 64.0 125.0 Td (KAREN  : You asked me to tell you a fun fact about computers.  \(LLM 3.3 s\)) Tj ET
+BT /F1 10 Tf 56.0 107.0 Td (Result: 9/9 PASS \(speech recognized both turns, valid 16 kHz mono reply audio, key words recognized,) Tj ET
+BT /F1 10 Tf 56.0 93.0 Td (4 messages in one conversation, stored user turns = transcripts, context used, temporary recordings) Tj ET
+BT /F1 10 Tf 56.0 79.0 Td (deleted\).) Tj ET
+BT /F1 10 Tf 56.0 62.0 Td (Real CLI: /voices listed David and Zira \(Zira selected\), /speak status, /voice 99 rejected \(max 30) Tj ET
+BT /F1 8 Tf 56 30 Td (KAREN Day 8 Final Audit Report - page 2 of 4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 4088 >>
+stream
+BT /F1 10 Tf 56.0 772.0 Td (s\), exit 0.) Tj ET
+BT /F1 10 Tf 56.0 755.0 Td (python -m karen --doctor: READY, 14/14 OK \(Zira female voice, en-US recognizer, default microphone) Tj ET
+BT /F1 10 Tf 56.0 741.0 Td (present\).) Tj ET
+BT /F1 10 Tf 56.0 724.0 Td (NOT performed by the developer: speaking into the real microphone and listening to the speakers. Run) Tj ET
+BT /F1 10 Tf 56.0 710.0 Td ('tests\\manual_day8_voice_test.py --live' or '/voice' in chat to verify on your hardware.) Tj ET
+BT /F2 13 Tf 56.0 679.0 Td (10. Security and privacy audit) Tj ET
+BT /F1 10 Tf 68.0 662.0 Td (- Microphone is only opened after explicit push-to-talk consent \(Enter\); recording without consent) Tj ET
+BT /F1 10 Tf 68.0 648.0 Td (  is refused and audited.) Tj ET
+BT /F1 10 Tf 68.0 631.0 Td (- Recordings are deleted right after transcription \(also on failure\) unless) Tj ET
+BT /F1 10 Tf 68.0 617.0 Td (  KAREN_KEEP_RECORDINGS=true.) Tj ET
+BT /F1 10 Tf 68.0 600.0 Td (- Audit records contain durations, counts and confidence only - no transcripts or replies) Tj ET
+BT /F1 10 Tf 68.0 586.0 Td (  \(tested\).) Tj ET
+BT /F1 10 Tf 68.0 569.0 Td (- Command injection prevented: PowerShell scripts are constants; replies, paths and voice names) Tj ET
+BT /F1 10 Tf 68.0 555.0 Td (  travel only as stdin data \(tested with a malicious string\).) Tj ET
+BT /F1 10 Tf 68.0 538.0 Td (- Replies are sanitized before speaking \(markdown, code, URLs, control characters removed; length) Tj ET
+BT /F1 10 Tf 68.0 524.0 Td (  capped\).) Tj ET
+BT /F1 10 Tf 68.0 507.0 Td (- The user confirms each transcript before it is sent, so misrecognitions are not silently acted) Tj ET
+BT /F1 10 Tf 68.0 493.0 Td (  on.) Tj ET
+BT /F1 10 Tf 68.0 476.0 Td (- All speech processing is local; nothing is sent to external services. Model output is still) Tj ET
+BT /F1 10 Tf 68.0 462.0 Td (  never executed.) Tj ET
+BT /F2 13 Tf 56.0 431.0 Td (11. Problems encountered and fixes) Tj ET
+BT /F1 10 Tf 68.0 414.0 Td (- Recognizer threw 'No audio input' instead of returning null at end of the WAV -> loop treats) Tj ET
+BT /F1 10 Tf 68.0 400.0 Td (  InvalidOperationException as end of input.) Tj ET
+BT /F1 10 Tf 68.0 383.0 Td (- A single installed voice/confidence is serialized by PowerShell as an object, not a list -> both) Tj ET
+BT /F1 10 Tf 68.0 369.0 Td (  shapes handled \(tested\).) Tj ET
+BT /F1 10 Tf 68.0 352.0 Td (- Default SAPI WAV format is not the recorder's format -> synthesis forced to 16 kHz mono 16-bit) Tj ET
+BT /F1 10 Tf 68.0 338.0 Td (  PCM.) Tj ET
+BT /F2 13 Tf 56.0 307.0 Td (12. Remaining limitations) Tj ET
+BT /F1 10 Tf 68.0 290.0 Td (- Built-in dictation accuracy is moderate \(e.g. 'Karen' heard as 'care and'; confidence) Tj ET
+BT /F1 10 Tf 68.0 276.0 Td (  0.54-0.68\).) Tj ET
+BT /F1 10 Tf 68.0 259.0 Td (- Push-to-talk records a fixed duration \(default 5 s\), not until silence.) Tj ET
+BT /F1 10 Tf 68.0 242.0 Td (- No wake word \('Hey KAREN'\) and no continuous hands-free mode yet.) Tj ET
+BT /F1 10 Tf 68.0 225.0 Td (- Speech is blocking: the reply is spoken after it is fully generated; long replies take a while) Tj ET
+BT /F1 10 Tf 68.0 211.0 Td (  to speak.) Tj ET
+BT /F1 10 Tf 68.0 194.0 Td (- English \(en-US\) only, matching the installed recognizer.) Tj ET
+BT /F1 10 Tf 68.0 177.0 Td (- Live microphone/speaker behaviour not verified by the developer \(requires the user\).) Tj ET
+BT /F2 13 Tf 56.0 146.0 Td (13. Day 9 recommendations) Tj ET
+BT /F1 10 Tf 68.0 129.0 Td (- Decide on accurate STT: approve a small Whisper model download \(e.g. faster-whisper 'base.en',) Tj ET
+BT /F1 10 Tf 68.0 115.0 Td (  ~150 MB\) behind the existing STTEngine interface.) Tj ET
+BT /F1 10 Tf 68.0 98.0 Td (- Silence-based end-of-speech detection so push-to-talk stops when you stop talking.) Tj ET
+BT /F1 10 Tf 68.0 81.0 Td (- Interruptible / sentence-by-sentence speech so KAREN starts talking sooner.) Tj ET
+BT /F1 10 Tf 68.0 64.0 Td (- Then the 'Hey KAREN' wake word with an explicit on/off switch and clear listening indicator.) Tj ET
+BT /F1 8 Tf 56 30 Td (KAREN Day 8 Final Audit Report - page 3 of 4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 2043 >>
+stream
+BT /F2 13 Tf 56.0 766.0 Td (14. Addendum - Whisper speech-to-text \(same day, user-approved download\)) Tj ET
+BT /F1 10 Tf 56.0 749.0 Td (After the report above, the user approved downloading Whisper. faster-whisper 1.2.1 was installed) Tj ET
+BT /F1 10 Tf 56.0 735.0 Td (into the .venv only and the base.en model \(141 MB\) was downloaded to models/whisper/base.en. KAREN) Tj ET
+BT /F1 10 Tf 56.0 721.0 Td (loads it with local_files_only=True and never downloads at runtime; KAREN_STT_ENGINE=auto selects) Tj ET
+BT /F1 10 Tf 56.0 707.0 Td (Whisper when present.) Tj ET
+BT /F3 8 Tf 64.0 693.0 Td (SAID    : Hello Karen. Can you tell me a fun fact about computers?) Tj ET
+BT /F3 8 Tf 64.0 682.0 Td (WINDOWS : Hello care and and you tell me a fun fact about computers) Tj ET
+BT /F3 8 Tf 64.0 671.0 Td (WHISPER : Hello, Karen. Can you tell me a fun fact about computers?) Tj ET
+BT /F3 8 Tf 64.0 660.0 Td (SAID    : Remind me to submit my digital forensics assignment on Friday.) Tj ET
+BT /F3 8 Tf 64.0 649.0 Td (WINDOWS : Brea mind me to submit my digital forensics assignment on Friday) Tj ET
+BT /F3 8 Tf 64.0 638.0 Td (WHISPER : Remind me to submit my digital forensics assignment on Friday.) Tj ET
+BT /F1 10 Tf 68.0 620.0 Td (- New: src/karen/voice/whisper_stt.py \(WhisperSTT, create_stt_engine\), tests/test_day8_whisper.py) Tj ET
+BT /F1 10 Tf 68.0 606.0 Td (  \(12 tests, 2 with the real model\).) Tj ET
+BT /F1 10 Tf 68.0 589.0 Td (- Results: pytest 211 passed, 0 failed; doctor READY 14/14 \(Speech recognition: Whisper\); real) Tj ET
+BT /F1 10 Tf 68.0 575.0 Td (  voice chain 9/9 with exact transcripts \(confidence 0.72 / 0.83\).) Tj ET
+BT /F1 10 Tf 68.0 558.0 Td (- Dependencies added \(venv only\): faster-whisper, ctranslate2, onnxruntime, av, tokenizers,) Tj ET
+BT /F1 10 Tf 68.0 544.0 Td (  huggingface_hub, numpy and their requirements. The limitation 'moderate STT accuracy' in section) Tj ET
+BT /F1 10 Tf 68.0 530.0 Td (  12 is resolved for English.) Tj ET
+BT /F1 8 Tf 56 30 Td (KAREN Day 8 Final Audit Report - page 4 of 4) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
+endobj
+14 0 obj
+<< /Title (KAREN Day 8 Final Audit Report) /Producer (tools/report_pdf.py) >>
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000141 00000 n 
+0000000238 00000 n 
+0000000340 00000 n 
+0000000435 00000 n 
+0000004686 00000 n 
+0000004832 00000 n 
+0000009537 00000 n 
+0000009683 00000 n 
+0000013824 00000 n 
+0000013972 00000 n 
+0000016068 00000 n 
+0000016216 00000 n 
+trailer
+<< /Size 15 /Root 1 0 R /Info 14 0 R >>
+startxref
+16310
+%%EOF

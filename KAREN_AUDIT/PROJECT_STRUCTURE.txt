@@ -1,0 +1,166 @@
+KAREN - project structure
+Generated 2026-12-06 from the project root (KAREN/).
+Excluded (sizes shown, contents not listed): .venv, build, dist, __pycache__, .pytest_cache, *.egg-info.
+Summarised only: models/ (Whisper weights), data/ (private SQLite DB), logs/.
+.env is listed but was never read or copied.
+Listed files: 121  (4.5 MB)
+
+KAREN/
+|-- .pytest_cache/  [excluded: generated/dependency, 28.5 KB]
+|-- .venv/  [excluded: generated/dependency, 556.5 MB]
+|-- assets/
+|   `-- karen.ico  (16.6 KB)
+|-- build/  [excluded: generated/dependency, 31.1 MB]
+|-- data/  [runtime SQLite database / private user data - contents omitted; 141.1 KB]
+|-- dist/  [excluded: generated/dependency, 939.8 MB]
+|-- docs/
+|   |-- diagrams/
+|   |   |-- architecture.jpg  (156.2 KB)
+|   |   |-- architecture.png  (95.6 KB)
+|   |   |-- command_flow.jpg  (86.9 KB)
+|   |   |-- command_flow.png  (53.0 KB)
+|   |   |-- voice_flow.jpg  (79.0 KB)
+|   |   `-- voice_flow.png  (43.1 KB)
+|   |-- screenshots/
+|   |   |-- 01_chat.png  (102.7 KB)
+|   |   |-- 02_tasks.png  (97.3 KB)
+|   |   |-- 03_security.png  (99.9 KB)
+|   |   |-- 04_documents.png  (133.2 KB)
+|   |   |-- 05_desktop.png  (96.6 KB)
+|   |   |-- 06_memory_audit.png  (155.0 KB)
+|   |   `-- 07_settings.png  (94.6 KB)
+|   |-- ARCHITECTURE.md  (27.1 KB, 305 lines)
+|   |-- DAILY_PROGRESS.md  (23.7 KB, 270 lines)
+|   |-- DEVELOPMENT_ROADMAP.md  (3.1 KB, 30 lines)
+|   |-- KAREN_Day1_Final_Audit_Report.pdf  (205.3 KB)
+|   |-- KAREN_Day2_Final_Audit_Report.pdf  (266.7 KB)
+|   |-- KAREN_Day3_Final_Audit_Report.pdf  (265.7 KB)
+|   |-- KAREN_Day4_Final_Audit_Report.pdf  (223.8 KB)
+|   |-- KAREN_Day6_Final_Audit_Report.pdf  (17.3 KB)
+|   |-- KAREN_Day7_Final_Audit_Report.pdf  (12.5 KB)
+|   |-- KAREN_Day8_Final_Audit_Report.pdf  (16.3 KB)
+|   |-- KAREN_Day9_Final_Audit_Report.pdf  (12.7 KB)
+|   |-- KAREN_Final_Project_Report.pdf  (1.4 MB)
+|   `-- KAREN_Final_Test_Report.pdf  (17.3 KB)
+|-- logs/  [runtime logs - contents omitted; 17.0 KB]
+|-- models/  [downloaded AI model weights (Whisper) - contents omitted; 604.5 MB]
+|-- src/
+|   |-- karen/
+|   |   |-- __pycache__/  [excluded: generated/dependency, 139.9 KB]
+|   |   |-- ai/
+|   |   |   |-- __pycache__/  [excluded: generated/dependency, 79.9 KB]
+|   |   |   |-- __init__.py  (1.2 KB, 32 lines)
+|   |   |   |-- cloud.py  (9.2 KB, 213 lines)
+|   |   |   |-- context.py  (3.5 KB, 99 lines)
+|   |   |   |-- errors.py  (876 B, 31 lines)
+|   |   |   |-- models.py  (3.5 KB, 90 lines)
+|   |   |   |-- ollama.py  (9.0 KB, 214 lines)
+|   |   |   |-- orchestrator.py  (8.7 KB, 214 lines)
+|   |   |   |-- prompts.py  (6.4 KB, 152 lines)
+|   |   |   |-- provider.py  (2.2 KB, 70 lines)
+|   |   |   `-- vision.py  (4.8 KB, 107 lines)
+|   |   |-- automation/
+|   |   |   |-- __pycache__/  [excluded: generated/dependency, 50.0 KB]
+|   |   |   |-- __init__.py  (439 B, 15 lines)
+|   |   |   |-- actions.py  (23.2 KB, 462 lines)
+|   |   |   `-- intents.py  (5.3 KB, 102 lines)
+|   |   |-- documents/
+|   |   |   |-- __pycache__/  [excluded: generated/dependency, 17.1 KB]
+|   |   |   `-- __init__.py  (9.1 KB, 221 lines)
+|   |   |-- governance/
+|   |   |   |-- __pycache__/  [excluded: generated/dependency, 19.4 KB]
+|   |   |   |-- __init__.py  (685 B, 29 lines)
+|   |   |   |-- audit.py  (8.1 KB, 258 lines)
+|   |   |   `-- permissions.py  (5.1 KB, 128 lines)
+|   |   |-- memory/
+|   |   |   |-- __pycache__/  [excluded: generated/dependency, 54.5 KB]
+|   |   |   |-- __init__.py  (2.0 KB, 84 lines)
+|   |   |   |-- conversations.py  (13.2 KB, 402 lines)
+|   |   |   |-- database.py  (6.2 KB, 190 lines)
+|   |   |   |-- migrations.py  (6.7 KB, 193 lines)
+|   |   |   `-- preferences.py  (6.7 KB, 217 lines)
+|   |   |-- productivity/
+|   |   |   |-- __pycache__/  [excluded: generated/dependency, 33.8 KB]
+|   |   |   |-- __init__.py  (3.4 KB, 87 lines)
+|   |   |   `-- tasks.py  (12.5 KB, 283 lines)
+|   |   |-- security/
+|   |   |   |-- __pycache__/  [excluded: generated/dependency, 22.8 KB]
+|   |   |   |-- __init__.py  (437 B, 17 lines)
+|   |   |   `-- url_analyzer.py  (12.6 KB, 251 lines)
+|   |   |-- ui/
+|   |   |   |-- __pycache__/  [excluded: generated/dependency, 164.0 KB]
+|   |   |   |-- __init__.py  (200 B, 5 lines)
+|   |   |   |-- __main__.py  (5.9 KB, 140 lines)
+|   |   |   |-- instance.py  (2.7 KB, 77 lines)
+|   |   |   |-- main_window.py  (73.8 KB, 1606 lines)
+|   |   |   |-- theme.py  (3.9 KB, 69 lines)
+|   |   |   `-- workers.py  (2.5 KB, 76 lines)
+|   |   |-- voice/
+|   |   |   |-- __pycache__/  [excluded: generated/dependency, 118.3 KB]
+|   |   |   |-- __init__.py  (1.9 KB, 58 lines)
+|   |   |   |-- _powershell.py  (5.3 KB, 140 lines)
+|   |   |   |-- microphone.py  (6.6 KB, 196 lines)
+|   |   |   |-- pipeline.py  (14.2 KB, 316 lines)
+|   |   |   |-- recorder.py  (14.3 KB, 407 lines)
+|   |   |   |-- speaker.py  (8.2 KB, 242 lines)
+|   |   |   |-- stt.py  (4.5 KB, 117 lines)
+|   |   |   |-- tts.py  (7.0 KB, 187 lines)
+|   |   |   |-- vad.py  (4.9 KB, 122 lines)
+|   |   |   `-- whisper_stt.py  (7.9 KB, 193 lines)
+|   |   |-- __init__.py  (207 B, 6 lines)
+|   |   |-- __main__.py  (2.2 KB, 53 lines)
+|   |   |-- app.py  (5.8 KB, 123 lines)
+|   |   |-- autostart.py  (2.5 KB, 66 lines)
+|   |   |-- chat.py  (21.8 KB, 512 lines)
+|   |   |-- commands.py  (5.4 KB, 107 lines)
+|   |   |-- config.py  (20.3 KB, 458 lines)
+|   |   |-- doctor.py  (9.0 KB, 203 lines)
+|   |   |-- gui.py  (185 B, 8 lines)
+|   |   `-- session.py  (24.9 KB, 632 lines)
+|   `-- karen.egg-info/  [excluded: generated/dependency, 5.7 KB]
+|-- tests/
+|   |-- __pycache__/  [excluded: generated/dependency, 1.1 MB]
+|   |-- manual_ai_conversation_test.py  (5.9 KB, 140 lines)
+|   |-- manual_all_actions_check.py  (13.7 KB, 254 lines)
+|   |-- manual_day7_live_test.py  (4.9 KB, 114 lines)
+|   |-- manual_day8_voice_test.py  (6.7 KB, 137 lines)
+|   |-- manual_day9_handsfree_test.py  (6.8 KB, 156 lines)
+|   |-- manual_gui_check.py  (4.5 KB, 109 lines)
+|   |-- manual_memory_test.py  (4.0 KB, 105 lines)
+|   |-- manual_microphone_test.py  (1.9 KB, 61 lines)
+|   |-- manual_stt_benchmark.py  (4.0 KB, 107 lines)
+|   |-- test_day1_environment.py  (3.0 KB, 85 lines)
+|   |-- test_day2_governance.py  (5.7 KB, 161 lines)
+|   |-- test_day2_memory.py  (8.0 KB, 197 lines)
+|   |-- test_day3_migrations_prefs.py  (10.6 KB, 301 lines)
+|   |-- test_day3_session.py  (8.0 KB, 194 lines)
+|   |-- test_day4_audio.py  (12.2 KB, 320 lines)
+|   |-- test_day5_ai.py  (9.0 KB, 244 lines)
+|   |-- test_day6_orchestration.py  (22.1 KB, 463 lines)
+|   |-- test_day7_assistant_loop.py  (21.5 KB, 540 lines)
+|   |-- test_day8_voice.py  (23.7 KB, 544 lines)
+|   |-- test_day8_whisper.py  (6.7 KB, 187 lines)
+|   |-- test_day9_handsfree.py  (23.6 KB, 598 lines)
+|   |-- test_final_features.py  (29.8 KB, 628 lines)
+|   |-- test_final_gui.py  (11.5 KB, 278 lines)
+|   |-- test_final_startup.py  (7.2 KB, 196 lines)
+|   `-- test_final_voice_actions.py  (12.1 KB, 276 lines)
+|-- tools/
+|   |-- __pycache__/  [excluded: generated/dependency, 97.5 KB]
+|   |-- build_exe.ps1  (1.5 KB, 33 lines)
+|   |-- check_ollama.ps1  (1.1 KB, 15 lines)
+|   |-- generate_day6_report.py  (12.6 KB, 167 lines)
+|   |-- generate_day7_report.py  (8.7 KB, 124 lines)
+|   |-- generate_day8_report.py  (11.5 KB, 152 lines)
+|   |-- generate_day9_report.py  (8.9 KB, 120 lines)
+|   |-- generate_final_reports.py  (27.8 KB, 350 lines)
+|   |-- install_karen.ps1  (3.1 KB, 61 lines)
+|   |-- make_diagrams.py  (9.0 KB, 184 lines)
+|   `-- report_pdf.py  (6.3 KB, 161 lines)
+|-- .env  (347 B)  [secrets file - not copied, not read]
+|-- .env.example  (4.7 KB, 117 lines)
+|-- .gitignore  (769 B)
+|-- KAREN.spec  (1.1 KB, 51 lines)
+|-- PROJECT_BRIEF_FOR_CLAUDE.md  (15.2 KB, 223 lines)
+|-- pyproject.toml  (903 B, 33 lines)
+`-- README.md  (10.6 KB, 172 lines)
